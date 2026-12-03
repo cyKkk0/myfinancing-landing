@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyFinancing Relay · Claude 账号托管与专属出口 IP 中转平台</title>
+  <meta name="description" content="专业 Claude 账号托管与 API 聚合中转平台（myfinancing.asia），提供共享出口 IP、独享出口 IP 与自备出口 IP 托管方案，支持按月/按年订阅，原生兼容 Claude Code CLI、Cursor 与 Anthropic/OpenAI 协议。" />
+  <meta name="keywords" content="Claude账号托管,Claude API中转,Claude Code代理,独享出口IP,自备IP托管,Anthropic API,myfinancing.asia" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://myfinancing.asia/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://myfinancing.asia/" />
+  <meta property="og:title" content="MyFinancing Relay · Claude 账号托管与专属出口 IP 中转平台" />
+  <meta property="og:description" content="提供共享 IP、独享出口 IP 与自备 IP 三种 Claude 账号托管方案，按月/按年灵活订阅，开箱即用兼容 Claude Code 与主流 AI 客户端。" />
+  <meta property="og:locale" content="zh_CN" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "MyFinancing Relay",
+    "url": "https://myfinancing.asia/",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web, macOS, Linux, Windows",
+    "description": "Claude 账号托管与 API 聚合中转服务，支持独享出口 IP、共享 IP 与自备出口 IP 方案，原生兼容 Claude Code 与主流开发工具。",
+    "email": "1930151466@qq.com"
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #090d16;
+      --bg-elevated: #111827;
+      --bg-card: #131c2e;
+      --bg-code: #0b1120;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.3);
+      --text: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --primary: #d97757;
+      --primary-hover: #e58869;
+      --primary-soft: rgba(217, 119, 87, 0.14);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.12);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 12px 36px rgba(0, 0, 0, 0.32);
+      --max-w: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(circle at 18% 0%, rgba(217, 119, 87, 0.14), transparent 38%),
+        radial-gradient(circle at 82% 8%, rgba(56, 189, 248, 0.1), transparent 36%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(9, 13, 22, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--primary), #f59e0b);
+      display: grid;
+      place-items: center;
+      color: #090d16;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #0b0f19;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .btn-lg {
+      padding: 13px 24px;
+      font-size: 0.98rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 88px 0 64px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      border: 1px solid rgba(217, 119, 87, 0.35);
+      color: #f6b299;
+      font-size: 0.84rem;
+      font-weight: 500;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      margin: 0 auto;
+      max-width: 820px;
+      font-size: clamp(2.1rem, 4.4vw, 3.35rem);
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+
+    .hero h1 .highlight {
+      background: linear-gradient(120deg, #f6b299, var(--primary), #fbbf24);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      margin: 22px auto 0;
+      max-width: 680px;
+      font-size: 1.08rem;
+      color: var(--text-secondary);
+    }
+
+    .hero-actions {
+      margin-top: 34px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .hero-meta {
+      margin-top: 38px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px 24px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot-green {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      display: inline-block;
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 42px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      letter-spacing: -0.02em;
+    }
+
+    .section-head p {
+      margin: 12px 0 0;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Feature Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: var(--primary-soft);
+      color: #f6b299;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Billing Toggle */
+    .billing-toggle-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 34px;
+    }
+
+    .billing-toggle {
+      display: inline-flex;
+      padding: 5px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+
+    .billing-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 9px 20px;
+      border-radius: 9px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.16s ease;
+    }
+
+    .billing-btn.active {
+      background: var(--primary);
+      color: #090d16;
+    }
+
+    .save-pill {
+      font-size: 0.74rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .billing-btn.active .save-pill {
+      background: rgba(9, 13, 22, 0.16);
+      color: #090d16;
+    }
+
+    /* Pricing Grid */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .plan-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .plan-card.featured {
+      border-color: rgba(217, 119, 87, 0.65);
+      background: linear-gradient(180deg, rgba(217, 119, 87, 0.09), rgba(19, 28, 46, 0.96) 36%);
+    }
+
+    .plan-ribbon {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #090d16;
+    }
+
+    .plan-ip-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .plan-card.featured .plan-ip-tag {
+      background: var(--primary-soft);
+      color: #f6b299;
+    }
+
+    .plan-card h3 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+
+    .plan-desc {
+      margin: 8px 0 20px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      min-height: 46px;
+    }
+
+    .price-box {
+      padding: 16px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .price-amount {
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .price-unit {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-left: 4px;
+    }
+
+    .price-note {
+      margin-top: 4px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .plan-features {
+      list-style: none;
+      margin: 0 0 26px;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .plan-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .plan-features li::before {
+      content: "✓";
+      color: var(--green);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      margin-top: 32px;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-card);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      min-width: 640px;
+    }
+
+    th, td {
+      padding: 14px 18px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: var(--text);
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    td {
+      color: var(--text-secondary);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Quick Start */
+    .code-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .code-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .tab-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary-soft);
+      border-color: rgba(217, 119, 87, 0.4);
+      color: #f6b299;
+    }
+
+    .code-body {
+      padding: 20px;
+      background: var(--bg-code);
+      overflow-x: auto;
+    }
+
+    pre {
+      margin: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86rem;
+      line-height: 1.65;
+      color: #e2e8f0;
+    }
+
+    .code-block {
+      display: none;
+    }
+
+    .code-block.active {
+      display: block;
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+      display: grid;
+      gap: 12px;
+    }
+
+    details {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px 20px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.98rem;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "+";
+      color: var(--primary);
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    details[open] summary::after {
+      content: "−";
+    }
+
+    details p {
+      margin: 12px 0 0;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Contact CTA */
+    .cta-box {
+      background: linear-gradient(135deg, rgba(217, 119, 87, 0.16), rgba(56, 189, 248, 0.1));
+      border: 1px solid rgba(217, 119, 87, 0.35);
+      border-radius: 20px;
+      padding: 40px 28px;
+      text-align: center;
+    }
+
+    .cta-box h2 {
+      margin: 0;
+      font-size: clamp(1.5rem, 2.8vw, 2rem);
+    }
+
+    .cta-box p {
+      margin: 12px auto 26px;
+      max-width: 600px;
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+
+    .contact-pill {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: rgba(9, 13, 22, 0.6);
+      border: 1px solid var(--border-strong);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 48px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 900px) {
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark">M</span>
+        <span>MyFinancing Relay</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#features">核心优势</a>
+        <a href="#pricing">托管套餐</a>
+        <a href="#quickstart">快速接入</a>
+        <a href="#faq">常见问题</a>
+        <a href="#contact">联系开通</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-secondary" href="#contact">咨询开通</a>
+        <a class="btn btn-primary" href="https://api.myfinancing.asia/manage" target="_blank" rel="noopener noreferrer">进入控制台</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-badge">专注 Claude 账号托管 · 支持独享 / 共享 / 自备出口 IP</div>
+        <h1>稳定、可控的 <span class="highlight">Claude 账号托管</span><br />与开发工具直连中转平台</h1>
+        <p class="hero-sub">
+          专为开发者与 AI 重度用户打造。支持将您的 Claude 账号托管至独立隔离的网络出口环境，提供标准 Anthropic / OpenAI 兼容接口，开箱直连 Claude Code CLI、Cursor 与主流客户端，多周期用量透明可查。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="#pricing">查看托管套餐</a>
+          <a class="btn btn-secondary btn-lg" href="https://api.myfinancing.asia/manage" target="_blank" rel="noopener noreferrer">登录用户控制台 ↗</a>
+        </div>
+        <div class="hero-meta">
+          <span><i class="dot-green"></i> 原生兼容 Claude Code CLI</span>
+          <span><i class="dot-green"></i> 支持独享出口 IP / 共享 IP / 自备 IP</span>
+          <span><i class="dot-green"></i> 5 小时 / 日 / 周 / 月多周期用量统计</span>
+          <span><i class="dot-green"></i> 按月付 / 按年付灵活订阅</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Core Capabilities</span>
+          <h2>为什么选择我们的 Claude 账号托管服务</h2>
+          <p>针对开发场景深度优化，解决网络环境波动、多端接入复杂与用量不透明的问题。</p>
+        </div>
+        <div class="features-grid">
+          <article class="card">
+            <div class="feature-icon" aria-hidden="true">🌐</div>
+            <h3>三种出口 IP 灵活可选</h3>
+            <p>支持共享出口 IP、独享固定出口 IP 以及接入您自备的 SOCKS5 / HTTP 代理出口，按安全级别与预算自由选择。</p>
+          </article>
+          <article class="card">
+            <div class="feature-icon" aria-hidden="true">⚡</div>
+            <h3>主流开发工具即插即用</h3>
+            <p>提供标准 Anthropic Messages 与 OpenAI 兼容端点，无需折腾本地复杂代理，直接接入 Claude Code、Cursor、Cline、Cherry Studio。</p>
+          </article>
+          <article class="card">
+            <div class="feature-icon" aria-hidden="true">📊</div>
+            <h3>精细化多周期用量看板</h3>
+            <p>控制台实时统计 5 小时滚动窗口、日、周、月请求次数、Token 消耗与估算花费，配额与重置时间一目了然。</p>
+          </article>
+          <article class="card">
+            <div class="feature-icon" aria-hidden="true">🔑</div>
+            <h3>多 Key 隔离与渠道策略</h3>
+            <p>支持为不同设备或项目签发独立 API Key，可配置专属渠道组与回退策略，兼顾便利性与安全性。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Hosting Plans</span>
+          <h2>Claude 账号托管套餐</h2>
+          <p>提供按月付、按年付两种计费周期，按出口 IP 隔离级别分为三档方案。当前价格待定，欢迎邮件咨询定制。</p>
+        </div>
+
+        <div class="billing-toggle-wrap">
+          <div class="billing-toggle" role="tablist" aria-label="计费周期切换">
+            <button type="button" class="billing-btn active" data-billing="monthly" aria-selected="true">按月付</button>
+            <button type="button" class="billing-btn" data-billing="yearly" aria-selected="false">
+              按年付 <span class="save-pill">年付更优惠</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 价格修改说明：修改下方 data-monthly / data-yearly 属性即可一键更新月付/年付价格 -->
+        <div class="pricing-grid">
+          <!-- Plan 1: 共享 IP -->
+          <article class="plan-card">
+            <div>
+              <span class="plan-ip-tag">共享出口 IP</span>
+              <h3>共享 IP 托管版</h3>
+              <p class="plan-desc">由平台提供统一维护的共享出口节点，零配置快速上手，适合轻中度日常开发。</p>
+              <div class="price-box">
+                <div>
+                  <span class="price-amount" data-price data-monthly="¥ 待定" data-yearly="¥ 待定">¥ 待定</span>
+                  <span class="price-unit" data-unit>/ 月</span>
+                </div>
+                <div class="price-note" data-note>按月订阅 · 价格咨询确认</div>
+              </div>
+              <ul class="plan-features">
+                <li>Claude 账号稳定托管与自动保活</li>
+                <li>平台维护的共享出口 IP 线路</li>
+                <li>兼容 Claude Code CLI / Cursor / Cline</li>
+                <li>控制台 5 小时 / 日 / 周 / 月用量统计</li>
+                <li>支持创建独立 API Key 与基础限额</li>
+              </ul>
+            </div>
+            <a class="btn btn-secondary" href="#contact">联系咨询开通</a>
+          </article>
+
+          <!-- Plan 2: 独享出口 IP -->
+          <article class="plan-card featured">
+            <span class="plan-ribbon">推荐</span>
+            <div>
+              <span class="plan-ip-tag">独享出口 IP</span>
+              <h3>独享出口 IP 托管版</h3>
+              <p class="plan-desc">独立固定出口 IP 专属绑定，彻底避免与他人共享出口带来的环境干扰，稳定性更高。</p>
+              <div class="price-box">
+                <div>
+                  <span class="price-amount" data-price data-monthly="¥ 待定" data-yearly="¥ 待定">¥ 待定</span>
+                  <span class="price-unit" data-unit>/ 月</span>
+                </div>
+                <div class="price-note" data-note>按月订阅 · 价格咨询确认</div>
+              </div>
+              <ul class="plan-features">
+                <li>独立固定出口 IP，一户一出口物理隔离</li>
+                <li>Claude 账号专属通道分组与优先调度</li>
+                <li>完整兼容 Claude Code 与主流 IDE 插件</li>
+                <li>全周期用量监控、独立多 Key 权限管理</li>
+                <li>优先技术支持与出口健康监测</li>
+              </ul>
+            </div>
+            <a class="btn btn-primary" href="#contact">联系咨询开通</a>
+          </article>
+
+          <!-- Plan 3: 自备 IP -->
+          <article class="plan-card">
+            <div>
+              <span class="plan-ip-tag">自备出口 IP</span>
+              <h3>自备 IP 托管版</h3>
+              <p class="plan-desc">支持绑定您自有 VPS / 住宅代理出口（SOCKS5 / HTTP），出口网络完全自主掌控。</p>
+              <div class="price-box">
+                <div>
+                  <span class="price-amount" data-price data-monthly="¥ 待定" data-yearly="¥ 待定">¥ 待定</span>
+                  <span class="price-unit" data-unit>/ 月</span>
+                </div>
+                <div class="price-note" data-note>按月订阅 · 价格咨询确认</div>
+              </div>
+              <ul class="plan-features">
+                <li>接入您自备的专属出口代理节点</li>
+                <li>平台仅负责账号托管、协议转换与用量统计</li>
+                <li>支持单账号或多账号分组隔离调度</li>
+                <li>原生兼容 Claude Code CLI 与 API 客户端</li>
+                <li>协助完成出口连通性与延迟测试</li>
+              </ul>
+            </div>
+            <a class="btn btn-secondary" href="#contact">联系咨询开通</a>
+          </article>
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="table-wrap" aria-label="套餐出口方案对比">
+          <table>
+            <thead>
+              <tr>
+                <th>对比项</th>
+                <th>共享 IP 托管版</th>
+                <th>独享出口 IP 托管版</th>
+                <th>自备 IP 托管版</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>出口 IP 来源</td>
+                <td>平台共享出口节点</td>
+                <td>平台分配独立固定 IP</td>
+                <td>用户自备代理 / VPS 出口</td>
+              </tr>
+              <tr>
+                <td>环境隔离级别</td>
+                <td>标准隔离</td>
+                <td>高（单客独享固定出口）</td>
+                <td>最高（完全自主可控）</td>
+              </tr>
+              <tr>
+                <td>计费周期</td>
+                <td>按月付 / 按年付</td>
+                <td>按月付 / 按年付</td>
+                <td>按月付 / 按年付</td>
+              </tr>
+              <tr>
+                <td>适用人群</td>
+                <td>个人尝鲜、日常辅助</td>
+                <td>主力开发、Claude Code 重度用户</td>
+                <td>已有优质住宅/VPS 节点的开发者</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Start -->
+    <section id="quickstart">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Quick Start</span>
+          <h2>3 分钟快速接入示例</h2>
+          <p>开通账号后，在控制台创建 API Key，即可在任意支持 Anthropic 或 OpenAI 协议的工具中使用。</p>
+        </div>
+
+        <div class="code-panel">
+          <div class="code-tabs">
+            <div class="tab-group" role="tablist">
+              <button type="button" class="tab-btn active" data-tab="claude-code">Claude Code CLI</button>
+              <button type="button" class="tab-btn" data-tab="curl">Anthropic API (curl)</button>
+              <button type="button" class="tab-btn" data-tab="ide">Cursor / Cline / 客户端</button>
+            </div>
+            <button type="button" class="btn btn-secondary" id="copy-code-btn" style="padding: 6px 12px; font-size: 0.82rem;">复制代码</button>
+          </div>
+
+          <div class="code-body">
+            <pre class="code-block active" data-code="claude-code"><code># 在终端或 ~/.bashrc / ~/.zshrc 中配置环境变量
+export ANTHROPIC_BASE_URL="https://api.myfinancing.asia"
+export ANTHROPIC_AUTH_TOKEN="sk-替换为你在控制台创建的Key"
+
+# 直接启动 Claude Code
+claude</code></pre>
+
+            <pre class="code-block" data-code="curl"><code>curl https://api.myfinancing.asia/v1/messages \
+  -H "Content-Type: application/json" \
+  -H "x-api-key: sk-替换为你在控制台创建的Key" \
+  -H "anthropic-version: 2023-06-01" \
+  -d '{
+    "model": "claude-sonnet-4-6",
+    "max_tokens": 1024,
+    "messages": [
+      {"role": "user", "content": "Hello, Claude!"}
+    ]
+  }'</code></pre>
+
+            <pre class="code-block" data-code="ide"><code>API Provider : Anthropic (或 OpenAI Compatible)
+Base URL     : https://api.myfinancing.asia
+API Key      : sk-替换为你在控制台创建的Key
+控制台地址    : https://api.myfinancing.asia/manage</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">FAQ</span>
+          <h2>常见问题</h2>
+          <p>关于托管方式、出口 IP 选择与使用体验的常见说明。</p>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>独享出口 IP、共享 IP 和自备 IP 应该怎么选？</summary>
+            <p>如果您追求开箱即用且使用频率适中，可先选「共享 IP 托管版」；如果您每天重度使用 Claude Code 或希望降低多用户共享出口带来的波动风险，强烈推荐「独享出口 IP 托管版」；如果您手头已有稳定的住宅代理或 VPS 出口，直接选择「自备 IP 托管版」即可。</p>
+          </details>
+          <details>
+            <summary>如何开通套餐与获取控制台账号？</summary>
+            <p>目前采用人工审核与定向开通机制以保障服务质量，不开放无限制公开注册。请发送邮件至 1930151466@qq.com 说明您需要的托管方案（独享 IP / 共享 IP / 自备 IP）与周期（月付 / 年付），确认后即可为您开通独立控制台账号。</p>
+          </details>
+          <details>
+            <summary>支持哪些客户端与开发工具？</summary>
+            <p>平台提供标准 Anthropic Messages API 与 OpenAI 兼容接口，原生支持 Claude Code CLI、Cursor、Cline、Roo Code、Cherry Studio 以及各类 Python / Node.js SDK。</p>
+          </details>
+          <details>
+            <summary>平台会保存我的对话内容或代码吗？</summary>
+            <p>不会。网关仅做请求转发与用量统计（请求次数、Token 数与状态码），不持久化存储您的业务对话正文与源码内容，详见页面底部的《隐私政策》。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="container">
+        <div class="cta-box">
+          <h2>准备开始托管您的 Claude 账号？</h2>
+          <p>发送邮件告知您的预期方案（共享 IP / 独享出口 IP / 自备 IP）与订阅周期（按月 / 按年），我们将尽快为您报价并协助完成接入配置。</p>
+          <div>
+            <div class="contact-pill">
+              <span>联系邮箱：</span>
+              <strong id="contact-email">1930151466@qq.com</strong>
+              <button type="button" class="btn btn-secondary" id="copy-email-btn" style="padding: 5px 10px; font-size: 0.8rem;">复制邮箱</button>
+            </div>
+          </div>
+          <div class="hero-actions" style="margin-top: 8px;">
+            <a class="btn btn-primary btn-lg" href="mailto:1930151466@qq.com?subject=Claude%E8%B4%A6%E5%8F%B7%E6%89%98%E7%AE%A1%E5%A5%97%E9%A4%90%E5%92%A8%E8%AF%A2">发送邮件咨询</a>
+            <a class="btn btn-secondary btn-lg" href="https://api.myfinancing.asia/manage" target="_blank" rel="noopener noreferrer">已有账号？前往控制台 ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 MyFinancing Relay · myfinancing.asia</div>
+      <div class="footer-links">
+        <a href="https://api.myfinancing.asia/manage" target="_blank" rel="noopener noreferrer">用户控制台</a>
+        <a href="/terms.html">服务条款</a>
+        <a href="/privacy.html">隐私政策</a>
+        <a href="mailto:1930151466@qq.com">1930151466@qq.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Billing period toggle (monthly / yearly)
+    const billingBtns = document.querySelectorAll(".billing-btn");
+    const priceEls = document.querySelectorAll("[data-price]");
+    const unitEls = document.querySelectorAll("[data-unit]");
+    const noteEls = document.querySelectorAll("[data-note]");
+
+    billingBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.dataset.billing;
+        billingBtns.forEach((b) => {
+          b.classList.toggle("active", b === btn);
+          b.setAttribute("aria-selected", b === btn ? "true" : "false");
+        });
+        priceEls.forEach((el) => {
+          el.textContent = mode === "yearly" ? el.dataset.yearly : el.dataset.monthly;
+        });
+        unitEls.forEach((el) => {
+          el.textContent = mode === "yearly" ? "/ 年" : "/ 月";
+        });
+        noteEls.forEach((el) => {
+          el.textContent = mode === "yearly" ? "按年订阅 · 价格咨询确认" : "按月订阅 · 价格咨询确认";
+        });
+      });
+    });
+
+    // Quick Start tabs
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const codeBlocks = document.querySelectorAll(".code-block");
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        tabBtns.forEach((b) => b.classList.toggle("active", b === btn));
+        codeBlocks.forEach((block) => {
+          block.classList.toggle("active", block.dataset.code === target);
+        });
+      });
+    });
+
+    // Copy helpers
+    async function copyText(text, btn, defaultLabel) {
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = "已复制 ✓";
+      } catch {
+        btn.textContent = "复制失败";
+      }
+      setTimeout(() => {
+        btn.textContent = defaultLabel;
+      }, 1500);
+    }
+
+    const copyCodeBtn = document.getElementById("copy-code-btn");
+    copyCodeBtn.addEventListener("click", () => {
+      const activeBlock = document.querySelector(".code-block.active");
+      if (activeBlock) {
+        copyText(activeBlock.innerText.trim(), copyCodeBtn, "复制代码");
+      }
+    });
+
+    const copyEmailBtn = document.getElementById("copy-email-btn");
+    copyEmailBtn.addEventListener("click", () => {
+      copyText("1930151466@qq.com", copyEmailBtn, "复制邮箱");
+    });
+  </script>
+</body>
+</html>
