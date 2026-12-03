@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://myfinancing.asia/sitemap.xml
+Sitemap: https://claude.myfinancing.asia/sitemap.xml
