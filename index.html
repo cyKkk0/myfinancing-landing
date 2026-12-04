@@ -49,7 +49,7 @@
       --serif: Georgia, "Noto Serif SC", "Songti SC", "STSong", serif;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --max-w: 1080px;
+      --max-w: 1160px;
     }
 
     * {
@@ -379,10 +379,42 @@
     }
 
     /* Pricing */
+    .pricing-notice {
+      max-width: 860px;
+      margin: 0 auto 28px;
+      padding: 14px 20px;
+      border-radius: 14px;
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 22px;
+      text-align: center;
+    }
+
+    .pricing-notice strong {
+      color: var(--text);
+    }
+
+    .early-bird-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
     .pricing-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
       align-items: stretch;
     }
 
@@ -390,7 +422,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 30px 26px;
+      padding: 26px 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -703,20 +735,24 @@
       color: var(--text);
     }
 
+    @media (max-width: 1080px) {
+      .pricing-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
     @media (max-width: 960px) {
       .features-grid {
         grid-template-columns: repeat(2, 1fr);
-      }
-      .pricing-grid {
-        grid-template-columns: 1fr;
       }
       .nav-links {
         display: none;
       }
     }
 
-    @media (max-width: 560px) {
-      .features-grid {
+    @media (max-width: 640px) {
+      .features-grid,
+      .pricing-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -747,20 +783,20 @@
     <!-- Hero -->
     <section class="hero">
       <div class="container">
-        <div class="eyebrow">专注 Claude 账号托管 · 支持独享 / 共享 / 自备出口 IP</div>
+        <div class="eyebrow">早鸟价限时开放 · 支持日本 / 美国 / 英国 / 德国 / 土耳其等多地区出口 IP</div>
         <h1>为开发者而设的 <em>Claude 账号托管</em><br /><span class="nowrap">与专属出口中转服务</span></h1>
         <p class="hero-sub">
-          提供共享 IP、独享出口 IP 与自备 IP 三种托管环境，按月付或按年付灵活订阅。原生兼容 Claude Code CLI、Cursor 与标准 Anthropic / OpenAI 协议，多周期用量透明可查。
+          托管后可随时随地直接调用，不必担心切换网络或误操作暴露真实位置信息。提供自备 IP、共享 IP、独享 ISP 与独享住宅代理 IP 四档早鸟方案，原生兼容 Claude Code CLI 与主流开发工具。
         </p>
         <div class="hero-cta">
-          <a class="btn btn-accent btn-lg" href="#pricing">查看托管套餐</a>
+          <a class="btn btn-accent btn-lg" href="#pricing">查看早鸟价套餐</a>
           <a class="btn btn-outline btn-lg" href="https://api.myfinancing.asia/manage/apikey-lookup" target="_blank" rel="noopener noreferrer">登录用户控制台 ↗</a>
         </div>
         <div class="hero-meta">
+          <span><i class="dot-green"></i> 随时随地可用，避免暴露真实位置</span>
+          <span><i class="dot-green"></i> 日本 / 美国 / 英国 / 德国 / 土耳其多地区 IP</span>
           <span><i class="dot-green"></i> 原生兼容 Claude Code CLI</span>
-          <span><i class="dot-green"></i> 独享出口 IP / 共享 IP / 自备 IP</span>
-          <span><i class="dot-green"></i> 5 小时 / 日 / 周 / 月多周期统计</span>
-          <span><i class="dot-green"></i> 按月付 / 按年付灵活订阅</span>
+          <span><i class="dot-green"></i> 需自行提供 Claude 账号</span>
         </div>
       </div>
     </section>
@@ -775,24 +811,24 @@
         </div>
         <div class="features-grid">
           <article class="feature-card">
-            <div class="feature-num">01 / 出口隔离</div>
-            <h3>三种出口 IP 可选</h3>
-            <p>支持共享出口 IP、一户一独享固定出口 IP 以及绑定自有 SOCKS5 / HTTP 代理节点。</p>
+            <div class="feature-num">01 / 随时随地可用</div>
+            <h3>不怕误操作暴露真实位置</h3>
+            <p>所有请求经托管端固定出口 IP 转发，无论切换 Wi-Fi、手机热点还是忘开本地代理，都不会暴露真实位置信息。</p>
           </article>
           <article class="feature-card">
-            <div class="feature-num">02 / 原生兼容</div>
+            <div class="feature-num">02 / 多地区出口</div>
+            <h3>四档出口与多地区自选</h3>
+            <p>提供自备 IP、共享 IP、独享 ISP 与住宅代理 IP，支持自选日本、美国、英国、德国、土耳其等多地区节点。</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-num">03 / 原生兼容</div>
             <h3>直连 Claude Code 与 IDE</h3>
             <p>提供标准 Anthropic Messages 与 OpenAI 兼容接口，直接接入 Claude Code、Cursor 与 Cline。</p>
           </article>
           <article class="feature-card">
-            <div class="feature-num">03 / 透明计量</div>
-            <h3>多周期用量看板</h3>
-            <p>控制台实时统计 5 小时滚动窗口、日、周、月请求次数、Token 消耗与估算花费。</p>
-          </article>
-          <article class="feature-card">
-            <div class="feature-num">04 / 精细管控</div>
-            <h3>多 Key 与渠道策略</h3>
-            <p>支持为不同设备或项目签发独立 API Key，可配置专属渠道组与故障回退策略。</p>
+            <div class="feature-num">04 / 透明计量</div>
+            <h3>多周期看板与多 Key 管控</h3>
+            <p>控制台实时统计 5 小时、日、周、月请求与 Token 消耗，支持多设备独立 API Key 与渠道分组策略。</p>
           </article>
         </div>
       </div>
@@ -802,16 +838,21 @@
     <section class="section" id="pricing">
       <div class="container">
         <div class="section-head">
-          <span class="section-tag">Hosting Plans</span>
-          <h2>Claude 账号托管套餐</h2>
-          <p>提供按月付、按年付两种计费周期，按出口 IP 隔离级别分为三档方案。价格暂时留空，欢迎邮件咨询。</p>
+          <span class="section-tag">Early Bird Pricing · 早鸟价</span>
+          <h2>Claude 账号托管套餐（早鸟价）</h2>
+          <p>支持按月付或按年付（年付享买 10 送 2 优惠），按出口 IP 规格分为四档方案。</p>
+        </div>
+
+        <div class="pricing-notice">
+          <span>📌 <strong>账号说明：</strong>需您自行提供 Claude 账号（本服务仅提供托管、出口 IP 与中转面板）</span>
+          <span>🌍 <strong>可选地区：</strong>支持日本、美国、英国、德国、土耳其等多地区出口 IP</span>
         </div>
 
         <div class="toggle-wrap">
           <div class="toggle" role="tablist" aria-label="计费周期切换">
             <button type="button" class="billing-btn active" data-billing="monthly" aria-selected="true">按月付</button>
             <button type="button" class="billing-btn" data-billing="yearly" aria-selected="false">
-              按年付 <span class="save-pill">年付更优惠</span>
+              按年付 <span class="save-pill">买 10 送 2</span>
             </button>
           </div>
         </div>
@@ -820,22 +861,47 @@
         <div class="pricing-grid">
           <article class="plan-card">
             <div>
-              <span class="plan-tag">共享出口 IP</span>
-              <h3>共享 IP 托管版</h3>
-              <p class="plan-desc">由平台统一维护共享出口节点，零配置快速上手，适合日常辅助开发。</p>
+              <span class="plan-tag">自备出口 IP</span>
+              <h3>自备 IP 托管版</h3>
+              <p class="plan-desc">接入您自有的 SOCKS5 / HTTP 代理或 VPS 出口，网络环境完全自主掌控。</p>
               <div class="price-box">
                 <div>
-                  <span class="price-amount" data-price data-monthly="¥ 待定" data-yearly="¥ 待定">¥ 待定</span>
+                  <span class="price-amount" data-price data-monthly="¥9.9" data-yearly="¥99">¥9.9</span>
                   <span class="price-unit" data-unit>/ 月</span>
+                  <span class="early-bird-badge">早鸟价</span>
                 </div>
-                <div class="price-note" data-note>按月订阅 · 价格咨询确认</div>
+                <div class="price-note" data-note>早鸟价 · 按月订阅</div>
               </div>
               <ul class="plan-features">
-                <li>Claude 账号稳定托管与自动保活</li>
+                <li>需自行提供 Claude 账号与出口代理</li>
+                <li>平台负责托管、协议转发与用量统计</li>
+                <li>随时随地直连，避免本地暴露真实位置</li>
+                <li>兼容 Claude Code CLI / Cursor / Cline</li>
+                <li>协助完成出口连通性与延迟调试</li>
+              </ul>
+            </div>
+            <a class="btn btn-outline" href="#contact">联系咨询开通</a>
+          </article>
+
+          <article class="plan-card">
+            <div>
+              <span class="plan-tag">共享出口 IP</span>
+              <h3>共享 IP 托管版</h3>
+              <p class="plan-desc">由平台统一维护共享出口节点，零配置开箱即用，适合日常辅助开发。</p>
+              <div class="price-box">
+                <div>
+                  <span class="price-amount" data-price data-monthly="¥19.9" data-yearly="¥199">¥19.9</span>
+                  <span class="price-unit" data-unit>/ 月</span>
+                  <span class="early-bird-badge">早鸟价</span>
+                </div>
+                <div class="price-note" data-note>早鸟价 · 按月订阅</div>
+              </div>
+              <ul class="plan-features">
+                <li>需自行提供 Claude 账号</li>
                 <li>平台维护的共享出口 IP 线路</li>
+                <li>随时随地可用，不惧误操作暴露位置</li>
                 <li>兼容 Claude Code CLI / Cursor / Cline</li>
                 <li>控制台 5 小时 / 日 / 周 / 月用量统计</li>
-                <li>支持创建独立 API Key 与基础限额</li>
               </ul>
             </div>
             <a class="btn btn-outline" href="#contact">联系咨询开通</a>
@@ -843,21 +909,22 @@
 
           <article class="plan-card featured">
             <div>
-              <span class="plan-tag">独享出口 IP · 推荐</span>
-              <h3>独享出口 IP 托管版</h3>
-              <p class="plan-desc">独立固定出口 IP 专属绑定，彻底避免共享环境干扰，主力高频开发首选。</p>
+              <span class="plan-tag">独享 ISP · 推荐</span>
+              <h3>独享 ISP 出口版</h3>
+              <p class="plan-desc">独立固定 ISP 出口 IP 一户一隔离，稳定低延迟，主力高频开发首选。</p>
               <div class="price-box">
                 <div>
-                  <span class="price-amount" data-price data-monthly="¥ 待定" data-yearly="¥ 待定">¥ 待定</span>
+                  <span class="price-amount" data-price data-monthly="¥39.9" data-yearly="¥399">¥39.9</span>
                   <span class="price-unit" data-unit>/ 月</span>
+                  <span class="early-bird-badge">早鸟价</span>
                 </div>
-                <div class="price-note" data-note>按月订阅 · 价格咨询确认</div>
+                <div class="price-note" data-note>早鸟价 · 按月订阅</div>
               </div>
               <ul class="plan-features">
-                <li>独立固定出口 IP，一户一出口物理隔离</li>
-                <li>Claude 账号专属通道分组与优先调度</li>
-                <li>完整兼容 Claude Code 与主流 IDE 插件</li>
-                <li>全周期用量监控、独立多 Key 权限管理</li>
+                <li>需自行提供 Claude 账号</li>
+                <li>一户一独立固定 ISP 出口 IP</li>
+                <li>可选日本 / 美国 / 英国 / 德国 / 土耳其等地区</li>
+                <li>专属渠道分组、多 Key 隔离与优先调度</li>
                 <li>优先技术支持与出口健康监测</li>
               </ul>
             </div>
@@ -866,22 +933,23 @@
 
           <article class="plan-card">
             <div>
-              <span class="plan-tag">自备出口 IP</span>
-              <h3>自备 IP 托管版</h3>
-              <p class="plan-desc">支持接入您自有的 SOCKS5 / HTTP 代理或 VPS 出口，网络环境完全自主掌控。</p>
+              <span class="plan-tag">住宅代理 IP · 1GB 起步</span>
+              <h3>独享住宅代理版</h3>
+              <p class="plan-desc">高纯净度住宅代理出口，1GB 流量起步（可按需扩容），适合极致环境要求。</p>
               <div class="price-box">
                 <div>
-                  <span class="price-amount" data-price data-monthly="¥ 待定" data-yearly="¥ 待定">¥ 待定</span>
+                  <span class="price-amount" data-price data-monthly="¥49.9" data-yearly="¥499">¥49.9</span>
                   <span class="price-unit" data-unit>/ 月</span>
+                  <span class="early-bird-badge">早鸟价</span>
                 </div>
-                <div class="price-note" data-note>按月订阅 · 价格咨询确认</div>
+                <div class="price-note" data-note>早鸟价 · 按月订阅 · 含 1GB 流量起步</div>
               </div>
               <ul class="plan-features">
-                <li>接入您自备的专属住宅 / VPS 出口节点</li>
-                <li>平台负责账号托管、协议转发与用量统计</li>
-                <li>支持单账号或多账号分组隔离调度</li>
-                <li>原生兼容 Claude Code CLI 与 API 客户端</li>
-                <li>协助完成出口连通性与延迟调试</li>
+                <li>需自行提供 Claude 账号</li>
+                <li>高纯净住宅代理 IP，含 1GB 流量起步</li>
+                <li>可选日本 / 美国 / 英国 / 德国 / 土耳其等地区</li>
+                <li>独立通道隔离，随时随地安心调用</li>
+                <li>支持按需加购流量包与优先运维支持</li>
               </ul>
             </div>
             <a class="btn btn-outline" href="#contact">联系咨询开通</a>
@@ -893,35 +961,47 @@
             <thead>
               <tr>
                 <th>对比项</th>
-                <th>共享 IP 托管版</th>
-                <th>独享出口 IP 托管版</th>
-                <th>自备 IP 托管版</th>
+                <th>自备 IP 托管版（¥9.9）</th>
+                <th>共享 IP 托管版（¥19.9）</th>
+                <th>独享 ISP 出口版（¥39.9）</th>
+                <th>独享住宅代理版（¥49.9）</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>出口 IP 来源</td>
+                <td>出口 IP 类型</td>
+                <td>用户自备代理 / VPS</td>
                 <td>平台共享出口节点</td>
-                <td>平台分配独立固定 IP</td>
-                <td>用户自备代理 / VPS 出口</td>
+                <td>平台独立固定 ISP IP</td>
+                <td>高纯净住宅代理 IP（1GB 流量起步）</td>
               </tr>
               <tr>
-                <td>环境隔离级别</td>
-                <td>标准隔离</td>
-                <td>高（单客独享固定出口）</td>
-                <td>最高（完全自主可控）</td>
+                <td>可选出口地区</td>
+                <td>由自备节点决定</td>
+                <td>平台默认优选地区</td>
+                <td>日本 / 美国 / 英国 / 德国 / 土耳其等</td>
+                <td>日本 / 美国 / 英国 / 德国 / 土耳其等</td>
               </tr>
               <tr>
-                <td>计费周期</td>
-                <td>按月付 / 按年付</td>
-                <td>按月付 / 按年付</td>
-                <td>按月付 / 按年付</td>
+                <td>Claude 账号</td>
+                <td>需自行提供</td>
+                <td>需自行提供</td>
+                <td>需自行提供</td>
+                <td>需自行提供</td>
+              </tr>
+              <tr>
+                <td>早鸟年付参考</td>
+                <td>¥99 / 年</td>
+                <td>¥199 / 年</td>
+                <td>¥399 / 年</td>
+                <td>¥499 / 年</td>
               </tr>
               <tr>
                 <td>适用人群</td>
-                <td>个人尝鲜、日常辅助</td>
-                <td>主力开发、Claude Code 重度用户</td>
-                <td>已有优质住宅 / VPS 节点的开发者</td>
+                <td>已有优质节点的极客</td>
+                <td>日常辅助、性价比首选</td>
+                <td>主力高频开发、Claude Code 重度用户</td>
+                <td>对 IP 纯净度要求极高的用户</td>
               </tr>
             </tbody>
           </table>
@@ -986,12 +1066,16 @@ API Key      : sk-替换为你在控制台创建的Key
         </div>
         <div class="faq-list">
           <details open>
-            <summary>独享出口 IP、共享 IP 和自备 IP 应该怎么选？</summary>
-            <p>如果您追求开箱即用且使用频率适中，可先选「共享 IP 托管版」；如果您每天重度使用 Claude Code 或希望降低多用户共享出口带来的波动风险，强烈推荐「独享出口 IP 托管版」；如果您手头已有稳定的住宅代理或 VPS 出口，直接选择「自备 IP 托管版」即可。</p>
+            <summary>这四档早鸟价套餐分别适合什么需求？需要自己准备 Claude 账号吗？</summary>
+            <p>是的，所有套餐均需您自行提供 Claude 账号（本平台提供稳定托管、出口 IP 与中转面板）。已有代理/VPS 节点可选 ¥9.9 自备 IP 版；日常轻度使用可选 ¥19.9 共享 IP 版；主力开发推荐 ¥39.9 独享 ISP 出口版；对 IP 纯净度要求极高可选 ¥49.9 独享住宅代理版（含 1GB 流量起步）。独享档均支持自选日本、美国、英国、德国、土耳其等多地区 IP。</p>
+          </details>
+          <details>
+            <summary>为什么托管后可以随时随地使用，不用担心暴露真实位置？</summary>
+            <p>本地直接登录 Claude 时，一旦忘记开代理、切换手机热点或公司网络，极易暴露真实位置信息。托管到 CloudyDock 后，您的所有客户端请求都统一经由平台绑定的固定出口 IP 转发，无论您在什么网络环境下调用，上游始终只看到固定的托管出口。</p>
           </details>
           <details>
             <summary>如何开通套餐与获取控制台账号？</summary>
-            <p>目前采用人工审核与定向开通机制以保障服务稳定性，不开放无限制公开注册。请发送邮件至 1930151466@qq.com 说明您需要的托管方案（独享 IP / 共享 IP / 自备 IP）与周期（月付 / 年付），确认后即可为您开通独立控制台账号。</p>
+            <p>目前采用人工审核与定向开通机制以保障服务稳定性。请发送邮件至 1930151466@qq.com 说明您选择的档位（¥9.9 / ¥19.9 / ¥39.9 / ¥49.9）、期望出口地区及计费周期（月付 / 年付），确认后即可为您开通独立控制台账号。</p>
           </details>
           <details>
             <summary>支持哪些客户端与开发工具？</summary>
@@ -1010,7 +1094,7 @@ API Key      : sk-替换为你在控制台创建的Key
       <div class="container">
         <div class="cta-box">
           <h2>准备开始托管您的 Claude 账号？</h2>
-          <p>发送邮件告知您的预期方案（共享 IP / 独享出口 IP / 自备 IP）与订阅周期（按月 / 按年），我们将尽快为您报价并协助完成接入配置。</p>
+          <p>发送邮件告知您的预期方案（¥9.9 自备 IP / ¥19.9 共享 IP / ¥39.9 独享 ISP / ¥49.9 住宅代理）、期望地区（如日本、美国、英国、德国、土耳其等）与订阅周期，我们将尽快协助完成接入配置。</p>
           <div>
             <div class="contact-pill">
               <span>联系邮箱：</span>
@@ -1059,7 +1143,12 @@ API Key      : sk-替换为你在控制台创建的Key
           el.textContent = mode === "yearly" ? "/ 年" : "/ 月";
         });
         noteEls.forEach((el) => {
-          el.textContent = mode === "yearly" ? "按年订阅 · 价格咨询确认" : "按月订阅 · 价格咨询确认";
+          const isRes = el.textContent.includes("1GB");
+          if (mode === "yearly") {
+            el.textContent = isRes ? "早鸟价 · 按年订阅（买 10 送 2）· 1GB 流量起步" : "早鸟价 · 按年订阅（买 10 送 2）";
+          } else {
+            el.textContent = isRes ? "早鸟价 · 按月订阅 · 含 1GB 流量起步" : "早鸟价 · 按月订阅";
+          }
         });
       });
     });
