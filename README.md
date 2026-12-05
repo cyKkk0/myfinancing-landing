@@ -1,38 +1,23 @@
-# myfinancing.asia 公开落地页
+# CloudyDock · Claude 账号托管与专属出口 IP 中转平台
 
-用于展示 Claude 账号托管与 API 中转服务的纯静态落地页。
+- 官方网站：https://claude.myfinancing.asia/
+- 完整使用教程：https://claude.myfinancing.asia/guides/claude-hosting-guide.html
+- 用户控制台：https://api.myfinancing.asia/manage/apikey-lookup
+- 联系邮箱：1930151466@qq.com
 
-## 文件说明
+## 核心特性
 
-- `index.html`：主落地页（含按月/按年切换、共享 IP / 独享出口 IP / 自备 IP 三档套餐、快速接入示例、FAQ 与联系入口）
-- `terms.html`：服务条款
-- `privacy.html`：隐私政策
+- **随时随地安心使用**：所有请求均经固定托管出口 IP 转发，不必担心切换 Wi-Fi、手机热点或忘开代理导致暴露真实位置信息。
+- **四档早鸟价出口方案**（需自行提供 Claude 账号）：
+  - 自备 IP 托管版：¥9.9 / 月
+  - 共享 IP 托管版：¥19.9 / 月
+  - 独享 ISP 出口版：¥39.9 / 月（可选日本、美国、英国、德国、土耳其等多地区 IP）
+  - 独享住宅代理版：¥49.9 / 月（1GB 流量起步，多地区可选）
+- **原生工具兼容**：支持 Claude Code CLI、Cursor、Cline、Roo Code、Cherry Studio 与标准 Anthropic / OpenAI 协议。
+
+## 仓库结构
+
+- `index.html`：主落地页
+- `guides/claude-hosting-guide.html`：Claude 账号托管与接入完全指南
+- `terms.html` / `privacy.html`：服务条款与隐私政策
 - `robots.txt` / `sitemap.xml`：搜索引擎收录配置
-- `server.py`：本地轻量 HTTP 服务（默认 `127.0.0.1:8781`，用于本地预览或经 Cloudflare Tunnel 托管）
-
-## 修改价格
-
-打开 `index.html`，搜索 `data-monthly` 和 `data-yearly`，把 `¥ 待定` 替换为实际价格即可。
-
-## 部署方式
-
-### 方式一：Cloudflare Pages（推荐，方案 A）
-
-1. 登录 Cloudflare Dashboard → **Workers & Pages** → **Create** → **Pages** → **Upload assets**（直接上传本目录中的 `index.html`、`terms.html`、`privacy.html`、`robots.txt`、`sitemap.xml`）。
-2. 在该 Pages 项目的 **Custom domains** 中绑定 `myfinancing.asia`（以及可选的 `www.myfinancing.asia`）。
-3. 绑定完成后，访问 `https://myfinancing.asia/`，并前往 Google Search Console / Bing Webmaster Tools 提交 `https://myfinancing.asia/sitemap.xml`。
-
-### 方式二：通过本机 Cloudflare Tunnel 托管
-
-1. 启动本地服务（默认监听 `127.0.0.1:8781`）：
-   ```bash
-   python3 /home/chen/apps/landing-page/server.py
-   ```
-2. 在 `/home/chen/.cloudflared/clirelay.yml` 的 `ingress:` 中新增：
-   ```yaml
-   - hostname: myfinancing.asia
-     service: http://127.0.0.1:8781
-   - hostname: www.myfinancing.asia
-     service: http://127.0.0.1:8781
-   ```
-3. 为 `myfinancing.asia` 添加 Cloudflare Tunnel DNS 路由（`cloudflared tunnel route dns ...`）并重启 `cloudflared`。
