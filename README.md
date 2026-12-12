@@ -1,4 +1,4 @@
-# CloudyDock · Claude 账号托管与专属出口 IP 中转平台
+# ClaudePool · Claude 账号托管与专属出口 IP 中转平台
 
 - 官方网站：https://claude.myfinancing.asia/
 - 完整使用教程：https://claude.myfinancing.asia/guides/claude-hosting-guide.html

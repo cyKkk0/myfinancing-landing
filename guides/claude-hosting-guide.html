@@ -3,16 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Claude 账号托管与 Claude Code 接入完全指南 · CloudyDock</title>
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <title>Claude 账号托管与 Claude Code 接入完全指南 · ClaudePool</title>
   <meta name="description" content="详解 Claude 账号托管原理、防误操作暴露真实位置方案、四档出口 IP（自备 IP / 共享 IP / 独享 ISP / 住宅代理）与多地区选型，以及 Claude Code CLI、Cursor 与 API 3 分钟接入教程。" />
-  <meta name="keywords" content="Claude账号托管教程,Claude Code接入,独享ISP出口IP,住宅代理IP,防止暴露真实位置,CloudyDock,claude.myfinancing.asia" />
+  <meta name="keywords" content="Claude账号托管教程,Claude Code接入,独享ISP出口IP,住宅代理IP,防止暴露真实位置,ClaudePool,claude.myfinancing.asia" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://claude.myfinancing.asia/guides/claude-hosting-guide.html" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://claude.myfinancing.asia/guides/claude-hosting-guide.html" />
-  <meta property="og:title" content="Claude 账号托管与 Claude Code 接入完全指南 · CloudyDock" />
+  <meta property="og:title" content="Claude 账号托管与 Claude Code 接入完全指南 · ClaudePool" />
   <meta property="og:description" content="如何随时随地稳定使用 Claude 而不必担心误操作暴露真实位置？一文看懂出口 IP 选型与 Claude Code / Cursor 接入步骤。" />
   <meta property="og:locale" content="zh_CN" />
 
@@ -26,12 +29,12 @@
     "dateModified": "2026-12-05",
     "author": {
       "@type": "Organization",
-      "name": "CloudyDock",
+      "name": "ClaudePool",
       "url": "https://claude.myfinancing.asia/"
     },
     "publisher": {
       "@type": "Organization",
-      "name": "CloudyDock"
+      "name": "ClaudePool"
     },
     "mainEntityOfPage": "https://claude.myfinancing.asia/guides/claude-hosting-guide.html"
   }
@@ -100,13 +103,6 @@
       gap: 9px;
     }
     .brand:hover { text-decoration: none; }
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-
     .nav-right {
       display: flex;
       align-items: center;
@@ -319,8 +315,8 @@
   <header>
     <div class="nav">
       <a class="brand" href="/">
-        <span class="brand-dot"></span>
-        <span>CloudyDock</span>
+        <img src="/favicon.svg" width="28" height="28" alt="" />
+        <span>ClaudePool</span>
       </a>
       <div class="nav-right">
         <a href="/#pricing" style="color: var(--text-2);">查看早鸟价</a>
@@ -330,16 +326,16 @@
   </header>
 
   <article>
-    <div class="breadcrumb"><a href="/">CloudyDock 首页</a> / 使用教程</div>
+    <div class="breadcrumb"><a href="/">ClaudePool 首页</a> / 使用教程</div>
     <span class="article-tag">实战指南 · Claude 账号托管</span>
     <h1>Claude 账号托管与 Claude Code 接入完全指南：固定出口 IP 隔离与防位置暴露</h1>
-    <div class="meta">发布于 2026 年 12 月 5 日 · CloudyDock（claude.myfinancing.asia）</div>
+    <div class="meta">发布于 2026 年 12 月 5 日 · ClaudePool（claude.myfinancing.asia）</div>
 
     <p>
       对重度使用 <strong>Claude Code CLI</strong>、<strong>Cursor</strong> 或 <strong>Cline</strong> 的开发者来说，日常最大的痛点往往不是写提示词，而是<strong>网络环境不稳定</strong>：在公司 Wi-Fi、家里宽带、手机热点之间来回切换，或者某次忘了开启本地代理、代理规则分流漏掉，就可能瞬间把本地真实位置暴露给上游，轻则断连报错，重则触发异地风控。
     </p>
     <p>
-      本文结合 <a href="/">CloudyDock 的 Claude 账号托管服务</a>，完整介绍「托管出口隔离」的工作原理、四档出口 IP 的选型方法，以及 3 分钟接入 Claude Code 与各类开发工具的具体步骤。
+      本文结合 <a href="/">ClaudePool 的 Claude 账号托管服务</a>，完整介绍「托管出口隔离」的工作原理、四档出口 IP 的选型方法，以及 3 分钟接入 Claude Code 与各类开发工具的具体步骤。
     </p>
 
     <h2>一、为什么托管后可以随时随地使用，不怕暴露真实位置？</h2>
@@ -353,22 +349,22 @@
     </ul>
 
     <p>
-      采用 <strong>CloudyDock 账号托管</strong>后，请求链路变为：
+      采用 <strong>ClaudePool 账号托管</strong>后，请求链路变为：
     </p>
     <div class="flow-box">
-      你的任意设备（随时随地直连） ──▶ CloudyDock 聚合网关 (api.myfinancing.asia) ──▶ 固定托管出口 IP ──▶ Claude 上游
+      你的任意设备（随时随地直连） ──▶ ClaudePool 聚合网关 (api.myfinancing.asia) ──▶ 固定托管出口 IP ──▶ Claude 上游
     </div>
     <p>
       所有推理请求都在服务器端统一通过你绑定的<strong>固定出口 IP</strong> 发出。无论你在家、在公司还是用手机流量调用，上游看到的永远是同一套干净稳定的托管出口，彻底消除误操作暴露真实位置信息的隐患。
     </p>
 
     <div class="callout">
-      <strong>前提说明：</strong>CloudyDock 提供的是纯账号托管、多地区出口 IP 隔离与 API 中转看板服务，<strong>需要您自行提供 Claude 账号</strong>（不含 Claude 官方订阅费）。
+      <strong>前提说明：</strong>ClaudePool 提供的是纯账号托管、多地区出口 IP 隔离与 API 中转看板服务，<strong>需要您自行提供 Claude 账号</strong>（不含 Claude 官方订阅费）。
     </div>
 
     <h2>二、四档早鸟价出口方案与多地区 IP 怎么选？</h2>
     <p>
-      不同开发者对网络纯净度和预算的要求不同。目前 <a href="/#pricing">CloudyDock 早鸟价</a> 提供四档阶梯方案（支持按月付或按年付买 10 送 2），独享档支持自选 <strong>日本、美国、英国、德国、土耳其</strong> 等多地区出口 IP：
+      不同开发者对网络纯净度和预算的要求不同。目前 <a href="/#pricing">ClaudePool 早鸟价</a> 提供四档阶梯方案（支持按月付或按年付买 10 送 2），独享档支持自选 <strong>日本、美国、英国、德国、土耳其</strong> 等多地区出口 IP：
     </p>
 
     <div class="table-wrap">
@@ -453,19 +449,19 @@ API Key  : sk-替换为你的APIKey</code></pre>
     </ol>
 
     <div class="cta-card">
-      <h2>开始使用 CloudyDock Claude 账号托管</h2>
+      <h2>开始使用 ClaudePool Claude 账号托管</h2>
       <p style="margin-bottom: 0;">
         早鸟价 ¥9.9/月 起，支持自备 IP、共享 IP、独享 ISP 与住宅代理 IP（多地区可选）。发送需求至 <strong>1930151466@qq.com</strong> 即可人工协助开通与调试。
       </p>
       <div class="cta-actions">
         <a class="btn btn-accent" href="/#pricing">查看完整套餐对比</a>
-        <a class="btn btn-outline" href="mailto:1930151466@qq.com?subject=CloudyDock%20Claude%E8%B4%A6%E5%8F%B7%E6%89%98%E7%AE%A1%E5%92%A8%E8%AF%A2">发送邮件咨询开通</a>
+        <a class="btn btn-outline" href="mailto:1930151466@qq.com?subject=ClaudePool%20Claude%E8%B4%A6%E5%8F%B7%E6%89%98%E7%AE%A1%E5%92%A8%E8%AF%A2">发送邮件咨询开通</a>
       </div>
     </div>
   </article>
 
   <footer>
-    © 2026 CloudyDock · <a href="/">claude.myfinancing.asia</a> · <a href="/terms.html">服务条款</a> · <a href="/privacy.html">隐私政策</a> · 1930151466@qq.com
+    © 2026 ClaudePool · <a href="/">claude.myfinancing.asia</a> · <a href="/terms.html">服务条款</a> · <a href="/privacy.html">隐私政策</a> · 1930151466@qq.com
   </footer>
 </body>
 </html>
