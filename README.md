@@ -1,4 +1,6 @@
-# ClaudePool · Claude 账号托管与专属出口 IP 中转平台
+# ClaudePool · Claude 账号租借与托管
+
+ClaudePool 提供 Claude 账号租借咨询和自有账号托管服务。租借通过中转 API 使用，不提供 Claude 登录凭据。托管可选自备、共享或独享出口 IP。
 
 - 官方网站：https://claude.myfinancing.asia/
 - 完整使用教程：https://claude.myfinancing.asia/guides/claude-hosting-guide.html

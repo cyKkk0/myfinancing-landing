@@ -6,17 +6,17 @@
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <title>ClaudePool · Claude 账号托管与专属出口 IP 中转平台</title>
-  <meta name="description" content="ClaudePool 专注 Claude 账号托管与 API 聚合中转（claude.myfinancing.asia），提供共享出口 IP、独享出口 IP 与自备出口 IP 托管方案，支持按月/按年订阅，原生兼容 Claude Code CLI、Cursor 与 Anthropic/OpenAI 协议。" />
-  <meta name="keywords" content="ClaudePool,Claude账号托管,Claude API中转,Claude Code代理,独享出口IP,自备IP托管,Anthropic API,claude.myfinancing.asia" />
+  <title>ClaudePool · Claude 账号租借与托管</title>
+  <meta name="description" content="ClaudePool 提供 Claude 账号租借咨询和自有账号托管服务。租借通过中转 API 使用，不提供 Claude 登录凭据。托管可选自备、共享或独享出口 IP。" />
+  <meta name="keywords" content="ClaudePool,Claude账号租借,Claude账号托管,Claude API中转,Claude Code代理,独享出口IP,自备IP托管,Anthropic API,claude.myfinancing.asia" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://claude.myfinancing.asia/" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://claude.myfinancing.asia/" />
-  <meta property="og:title" content="ClaudePool · Claude 账号托管与专属出口 IP 中转平台" />
-  <meta property="og:description" content="提供共享 IP、独享出口 IP 与自备 IP 三种 Claude 账号托管方案，按月/按年灵活订阅，开箱即用兼容 Claude Code 与主流 AI 客户端。" />
+  <meta property="og:title" content="ClaudePool · Claude 账号租借与托管" />
+  <meta property="og:description" content="ClaudePool 提供 Claude 账号租借咨询和自有账号托管服务。租借通过中转 API 使用，不提供 Claude 登录凭据。托管可选自备、共享或独享出口 IP。" />
   <meta property="og:locale" content="zh_CN" />
 
   <!-- Structured Data -->
@@ -28,7 +28,7 @@
     "url": "https://claude.myfinancing.asia/",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "Web, macOS, Linux, Windows",
-    "description": "Claude 账号托管与 API 聚合中转服务，支持独享出口 IP、共享 IP 与自备出口 IP 方案，原生兼容 Claude Code 与主流开发工具。",
+    "description": "ClaudePool 提供 Claude 账号租借咨询和自有账号托管服务。租借通过中转 API 使用，不提供 Claude 登录凭据。托管可选自备、共享或独享出口 IP。",
     "email": "1930151466@qq.com"
   }
   </script>
@@ -806,15 +806,15 @@
         <span>ClaudePool</span>
       </a>
       <nav class="nav-links" aria-label="主导航">
-        <a href="#features">核心优势</a>
-        <a href="#pricing">套餐价格</a>
+        <a href="#rental">账号租借</a>
+        <a href="#pricing">账号托管</a>
         <a href="#quickstart">快速接入</a>
         <a href="/guides/claude-hosting-guide.html">使用教程</a>
         <a href="#faq">常见问题</a>
-        <a href="#contact">联系开通</a>
+        <a href="#contact">联系我们</a>
       </nav>
       <div class="nav-actions">
-        <a class="btn btn-outline" href="#contact">咨询开通</a>
+        <a class="btn btn-outline" href="#contact">咨询服务</a>
         <a class="btn btn-primary" href="https://api.myfinancing.asia/manage/apikey-lookup" target="_blank" rel="noopener noreferrer">进入控制台</a>
       </div>
     </div>
@@ -824,16 +824,16 @@
     <!-- Hero -->
     <section class="hero">
       <div class="container">
-        <div class="eyebrow">开发者早鸟价 · 托管 ¥9.9 / 月起</div>
-        <h1><em>Claude 账号托管</em><br />与固定出口中转服务</h1>
-        <p class="hero-sub">让 Claude Code、Cursor 和 Cline 共用固定出口 IP。切换设备或网络，也能沿用同一套接入配置。</p>
+        <div class="eyebrow">ClaudePool · 开发者服务</div>
+        <h1><em>Claude 账号租借与托管</em></h1>
+        <p class="hero-sub">租借通过中转 API 使用，无需自备 Claude 账号。<br />已有账号？选择托管方案，为开发工具配置固定出口 IP。</p>
         <div class="hero-cta">
-          <a class="btn btn-accent btn-lg" href="#pricing">查看托管套餐</a>
-          <a class="btn btn-outline btn-lg" href="#rental">查看租借价格</a>
+          <a class="btn btn-accent btn-lg" href="#rental">查看租借价格</a>
+          <a class="btn btn-outline btn-lg" href="#pricing">查看托管套餐</a>
         </div>
         <div class="hero-meta">
-          <span><i class="dot-green"></i> 多地区出口可选</span>
-          <span><i class="dot-green"></i> 支持自备 IP</span>
+          <span><i class="dot-green"></i> 日租、周租、月租</span>
+          <span><i class="dot-green"></i> 托管 ¥9.9 / 月起</span>
           <span><i class="dot-green"></i> 用量统计</span>
         </div>
       </div>
@@ -844,23 +844,23 @@
       <div class="container">
         <div class="section-head">
           <span class="section-tag">Core Capabilities</span>
-          <h2>为什么选择我们的 Claude 账号托管</h2>
-          <p>针对高频开发场景打磨，兼顾网络环境隔离、客户端兼容性与用量透明度。</p>
+          <h2>租借和托管怎么选？</h2>
+          <p>没有 Claude 账号，可以咨询租借。已有账号，可以按出口 IP 需求选择托管方案。</p>
         </div>
         <div class="features-grid">
           <article class="feature-card">
-            <div class="feature-num">01 / 随时随地可用</div>
-            <h3>不怕误操作暴露真实位置</h3>
-            <p>所有请求经托管端固定出口 IP 转发，无论切换 Wi-Fi、手机热点还是忘开本地代理，都不会暴露真实位置信息。</p>
+            <div class="feature-num">01 / 账号租借</div>
+            <h3>通过中转 API 使用</h3>
+            <p>在开发工具中填写 ClaudePool 的接口地址和 API Key 即可调用。租借不提供 Claude 官网的登录账号或密码。</p>
           </article>
           <article class="feature-card">
-            <div class="feature-num">02 / 多地区出口</div>
+            <div class="feature-num">02 / 自有账号托管</div>
             <h3>四档出口与多地区自选</h3>
             <p>提供自备 IP、共享 IP、独享 ISP 与住宅代理 IP，支持自选日本、美国、英国、德国、土耳其等多地区节点。</p>
           </article>
           <article class="feature-card">
             <div class="feature-num">03 / 原生兼容</div>
-            <h3>直连 Claude Code 与 IDE</h3>
+            <h3>接入 Claude Code 与 IDE</h3>
             <p>提供标准 Anthropic Messages 与 OpenAI 兼容接口，直接接入 Claude Code、Cursor 与 Cline。</p>
           </article>
           <article class="feature-card">
@@ -869,6 +869,70 @@
             <p>控制台实时统计 5 小时、日、周、月请求与 Token 消耗，支持多设备独立 API Key 与渠道分组策略。</p>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="rental">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Rental Pricing · 价格预告</span>
+          <h2>Claude 账号租借</h2>
+          <p>租借仅通过 <strong>ClaudePool 中转 API</strong> 使用，不提供 Claude 官网登录凭据。<br />在客户端配置接口地址和 API Key 即可调用。<a href="#quickstart"><u>查看接入示例</u></a></p>
+          <p>Free 和 Pro 目前仅开放咨询，暂不收款。</p>
+        </div>
+        <nav class="service-switch" aria-label="选择服务">
+          <a href="#rental" aria-current="location">Claude 账号租借</a>
+          <a href="#pricing">自有账号托管</a>
+        </nav>
+        <div class="toggle-wrap">
+          <div class="toggle" role="group" aria-label="租借周期">
+            <button class="billing-btn" data-period="day" data-days="1" aria-pressed="false">日租</button>
+            <button class="billing-btn active" data-period="week" data-days="7" aria-pressed="true">周租</button>
+            <button class="billing-btn" data-period="month" data-days="30" aria-pressed="false">月租</button>
+          </div>
+        </div>
+        <div class="rent-grid" aria-live="polite">
+          <article class="plan-card">
+            <div>
+              <span class="plan-tag">轻量体验</span>
+              <h3>Claude Free</h3>
+              <p class="plan-desc">日常问答、翻译与短文润色</p>
+              <div class="price-box">
+                <span class="price-amount" data-day="1.9" data-week="6.9" data-month="19.9">¥6.9</span>
+                <span class="price-unit">/ 周</span>
+                <div class="price-note">7 天 · 日均 ¥0.99</div>
+              </div>
+            </div>
+            <a class="btn btn-outline" href="mailto:1930151466@qq.com?subject=Claude%20Free%20周租咨询">咨询 Free 周租</a>
+          </article>
+          <article class="plan-card featured">
+            <div>
+              <span class="plan-tag">推荐</span>
+              <h3>Claude Pro</h3>
+              <p class="plan-desc">代码调试、文档分析与写作</p>
+              <div class="price-box">
+                <span class="price-amount" data-day="9.9" data-week="49.9" data-month="159">¥49.9</span>
+                <span class="price-unit">/ 周</span>
+                <div class="price-note">7 天 · 日均 ¥7.13</div>
+              </div>
+            </div>
+            <a class="btn btn-accent" href="mailto:1930151466@qq.com?subject=Claude%20Pro%20周租咨询">咨询 Pro 周租</a>
+          </article>
+          <article class="plan-card later">
+            <div>
+              <span class="plan-tag">后续计划</span>
+              <h3>Claude Max 5x</h3>
+              <p class="plan-desc">长时间开发与高频任务</p>
+              <div class="price-box">
+                <span class="price-amount" data-day="39.9" data-week="199" data-month="799">¥199</span>
+                <span class="price-unit">/ 周</span>
+                <div class="price-note">7 天 · 日均 ¥28.43</div>
+              </div>
+            </div>
+            <button class="btn" disabled>暂未开放</button>
+          </article>
+        </div>
+        <p class="rent-info">以上为平台服务预估价。Claude Free 官方免费，使用额度以官方规定为准。租借服务须取得相应授权后方可开通。</p>
       </div>
     </section>
 
@@ -882,11 +946,11 @@
         </div>
 
         <nav class="service-switch" aria-label="选择服务">
-          <a href="#pricing" aria-current="location">自有账号托管</a>
           <a href="#rental">Claude 账号租借</a>
+          <a href="#pricing" aria-current="location">自有账号托管</a>
         </nav>
         <div class="pricing-notice">
-          <span>📌 <strong>账号说明：</strong>需您自行提供 Claude 账号（本服务仅提供托管、出口 IP 与中转面板）</span>
+          <span>📌 <strong>账号说明：</strong>以下四档托管套餐均需自备 Claude 账号</span>
           <span>🌍 <strong>可选地区：</strong>支持日本、美国、英国、德国、土耳其等多地区出口 IP</span>
         </div>
 
@@ -1051,76 +1115,13 @@
       </div>
     </section>
 
-    <section class="section" id="rental">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-tag">Rental Pricing · 价格预告</span>
-          <h2>Claude 账号租借</h2>
-          <p>Free 和 Pro 开放咨询，暂不接受付款或交付账号。</p>
-        </div>
-        <nav class="service-switch" aria-label="选择服务">
-          <a href="#pricing">自有账号托管</a>
-          <a href="#rental" aria-current="location">Claude 账号租借</a>
-        </nav>
-        <div class="toggle-wrap">
-          <div class="toggle" role="group" aria-label="租借周期">
-            <button class="billing-btn" data-period="day" data-days="1" aria-pressed="false">日租</button>
-            <button class="billing-btn active" data-period="week" data-days="7" aria-pressed="true">周租</button>
-            <button class="billing-btn" data-period="month" data-days="30" aria-pressed="false">月租</button>
-          </div>
-        </div>
-        <div class="rent-grid" aria-live="polite">
-          <article class="plan-card">
-            <div>
-              <span class="plan-tag">轻量体验</span>
-              <h3>Claude Free</h3>
-              <p class="plan-desc">日常问答、翻译与短文润色</p>
-              <div class="price-box">
-                <span class="price-amount" data-day="1.9" data-week="6.9" data-month="19.9">¥6.9</span>
-                <span class="price-unit">/ 周</span>
-                <div class="price-note">7 天 · 日均 ¥0.99</div>
-              </div>
-            </div>
-            <a class="btn btn-outline" href="mailto:1930151466@qq.com?subject=Claude%20Free%20周租咨询">咨询 Free 周租</a>
-          </article>
-          <article class="plan-card featured">
-            <div>
-              <span class="plan-tag">推荐</span>
-              <h3>Claude Pro</h3>
-              <p class="plan-desc">代码调试、文档分析与写作</p>
-              <div class="price-box">
-                <span class="price-amount" data-day="9.9" data-week="49.9" data-month="159">¥49.9</span>
-                <span class="price-unit">/ 周</span>
-                <div class="price-note">7 天 · 日均 ¥7.13</div>
-              </div>
-            </div>
-            <a class="btn btn-accent" href="mailto:1930151466@qq.com?subject=Claude%20Pro%20周租咨询">咨询 Pro 周租</a>
-          </article>
-          <article class="plan-card later">
-            <div>
-              <span class="plan-tag">后续计划</span>
-              <h3>Claude Max 5x</h3>
-              <p class="plan-desc">长时间开发与高频任务</p>
-              <div class="price-box">
-                <span class="price-amount" data-day="39.9" data-week="199" data-month="799">¥199</span>
-                <span class="price-unit">/ 周</span>
-                <div class="price-note">7 天 · 日均 ¥28.43</div>
-              </div>
-            </div>
-            <button class="btn" disabled>暂未开放</button>
-          </article>
-        </div>
-        <p class="rent-info">以上为平台服务预估价。Claude Free 官方免费，使用额度以官方规定为准。租借服务须取得相应授权后方可开通。</p>
-      </div>
-    </section>
-
     <!-- Quick Start -->
     <section class="section" id="quickstart">
       <div class="container">
         <div class="section-head">
           <span class="section-tag">Quick Start</span>
-          <h2>3 分钟快速接入示例</h2>
-          <p>开通账号后在控制台生成 API Key，即可在任意支持 Anthropic 或 OpenAI 协议的工具中使用。</p>
+          <h2>中转 API 接入示例</h2>
+          <p>服务开通后，在 ClaudePool 控制台生成 API Key，再按下方示例配置客户端。</p>
         </div>
 
         <div class="code-panel">
@@ -1167,10 +1168,14 @@ API Key      : sk-替换为你在控制台创建的Key
         <div class="section-head">
           <span class="section-tag">FAQ</span>
           <h2>常见问题</h2>
-          <p>关于托管方式、出口 IP 选择与隐私保护的常见说明。</p>
+          <p>了解租借与托管的区别、接入方式和隐私保护。</p>
         </div>
         <div class="faq-list">
           <details open>
+            <summary>租借后能登录 Claude 官网或 App 吗？</summary>
+            <p>不能。租借仅提供中转 API 访问权限。您无需自备 Claude 账号，也不会收到 Claude 账号密码。请在支持自定义接口的客户端中配置 ClaudePool 的接口地址和 API Key。</p>
+          </details>
+          <details>
             <summary>这四档早鸟价套餐分别适合什么需求？需要自己准备 Claude 账号吗？</summary>
             <p>是的，四档托管套餐均需您自行提供 Claude 账号（本平台提供稳定托管、出口 IP 与中转面板）。已有代理/VPS 节点可选 ¥9.9 自备 IP 版；日常轻度使用可选 ¥19.9 共享 IP 版；主力开发推荐 ¥39.9 独享 ISP 出口版；对 IP 纯净度要求极高可选 ¥49.9 独享住宅代理版（含 1GB 流量起步）。独享档均支持自选日本、美国、英国、德国、土耳其等多地区 IP。</p>
           </details>
@@ -1179,7 +1184,7 @@ API Key      : sk-替换为你在控制台创建的Key
             <p>本地直接登录 Claude 时，一旦忘记开代理、切换手机热点或公司网络，极易暴露真实位置信息。托管到 ClaudePool 后，您的所有客户端请求都统一经由平台绑定的固定出口 IP 转发，无论您在什么网络环境下调用，上游始终只看到固定的托管出口。</p>
           </details>
           <details>
-            <summary>如何开通套餐与获取控制台账号？</summary>
+            <summary>如何开通托管套餐与获取控制台账号？</summary>
             <p>目前采用人工审核与定向开通机制以保障服务稳定性。请发送邮件至 1930151466@qq.com 说明您选择的档位（¥9.9 / ¥19.9 / ¥39.9 / ¥49.9）、期望出口地区及计费周期（月付 / 年付），确认后即可为您开通独立控制台账号。</p>
           </details>
           <details>
@@ -1198,8 +1203,8 @@ API Key      : sk-替换为你在控制台创建的Key
     <section class="section" id="contact">
       <div class="container">
         <div class="cta-box">
-          <h2>准备开始托管您的 Claude 账号？</h2>
-          <p>发送邮件告知您的预期方案（¥9.9 自备 IP / ¥19.9 共享 IP / ¥39.9 独享 ISP / ¥49.9 住宅代理）、期望地区（如日本、美国、英国、德国、土耳其等）与订阅周期，我们将尽快协助完成接入配置。</p>
+          <h2>咨询账号租借与托管</h2>
+          <p>咨询租借时，请注明 Free 或 Pro 以及需要的租期。<br />申请托管时，请注明出口 IP 方案、地区和计费周期。</p>
           <div>
             <div class="contact-pill">
               <span>联系邮箱：</span>
@@ -1208,8 +1213,8 @@ API Key      : sk-替换为你在控制台创建的Key
             </div>
           </div>
           <div class="hero-cta" style="margin-top: 8px;">
-            <a class="btn btn-accent btn-lg" href="mailto:1930151466@qq.com?subject=Claude%E8%B4%A6%E5%8F%B7%E6%89%98%E7%AE%A1%E5%A5%97%E9%A4%90%E5%92%A8%E8%AF%A2">发送邮件咨询</a>
-            <a class="btn btn-primary btn-lg" href="https://api.myfinancing.asia/manage/apikey-lookup" target="_blank" rel="noopener noreferrer">已有账号？前往控制台 ↗</a>
+            <a class="btn btn-accent btn-lg" href="mailto:1930151466@qq.com?subject=Claude%20账号租借与托管咨询">发送邮件咨询</a>
+            <a class="btn btn-primary btn-lg" href="https://api.myfinancing.asia/manage/apikey-lookup" target="_blank" rel="noopener noreferrer">前往 ClaudePool 控制台 ↗</a>
           </div>
         </div>
       </div>
