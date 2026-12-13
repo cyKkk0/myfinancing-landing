@@ -2,15 +2,15 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Claude Code 使用教程：从安装到修好第一个 Bug · ClaudePool</title>
-<meta name="description" content="用一个购物车函数练习 Claude Code。你会看到为什么 0 元商品的结算价变成了 99 元，再让 Claude 找出原因、修改一行代码，最后亲手验证三种输入。">
+<title>Claude Code 安装与使用教程：跳过网页登录，接入自己的 API · ClaudePool</title>
+<meta name="description" content="已经有 API Key？先安装 Claude Code，再设置接口地址和密钥，最后用一条命令测试。本文以 ClaudePool 为例，也适用于自建的 Anthropic 兼容网关和 Anthropic 官方 API Key。">
 <link rel="canonical" href="https://claude.myfinancing.asia/blog/claude-code-quickstart/">
 <link rel="icon" href="/favicon.svg">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://claude.myfinancing.asia/blog/claude-code-quickstart/">
-<meta property="og:title" content="Claude Code 使用教程：从安装到修好第一个 Bug · ClaudePool">
-<meta property="og:description" content="用一个购物车函数练习 Claude Code。你会看到为什么 0 元商品的结算价变成了 99 元，再让 Claude 找出原因、修改一行代码，最后亲手验证三种输入。">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "url": "https://claude.myfinancing.asia/blog/claude-code-quickstart/", "headline": "Claude Code 使用教程：从安装到修好第一个 Bug", "description": "用一个购物车函数练习 Claude Code。你会看到为什么 0 元商品的结算价变成了 99 元，再让 Claude 找出原因、修改一行代码，最后亲手验证三种输入。", "author": {"@type": "Organization", "name": "ClaudePool"}, "datePublished": "2026-12-13"}</script>
+<meta property="og:title" content="Claude Code 安装与使用教程：跳过网页登录，接入自己的 API · ClaudePool">
+<meta property="og:description" content="已经有 API Key？先安装 Claude Code，再设置接口地址和密钥，最后用一条命令测试。本文以 ClaudePool 为例，也适用于自建的 Anthropic 兼容网关和 Anthropic 官方 API Key。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "url": "https://claude.myfinancing.asia/blog/claude-code-quickstart/", "headline": "Claude Code 安装与使用教程：跳过网页登录，接入自己的 API", "description": "已经有 API Key？先安装 Claude Code，再设置接口地址和密钥，最后用一条命令测试。本文以 ClaudePool 为例，也适用于自建的 Anthropic 兼容网关和 Anthropic 官方 API Key。", "author": {"@type": "Organization", "name": "ClaudePool"}, "datePublished": "2026-12-13"}</script>
 <link rel="stylesheet" href="/blog/blog.css">
 <script defer src="/blog/blog.js"></script>
 </head><body>
@@ -18,77 +18,101 @@
 <a href="/blog/">技术博客</a><a href="/guides/claude-hosting-guide.html">接入指南</a></nav></header>
 <main>
 <a href="/blog/">← 全部文章</a>
-<h1>Claude Code 使用教程：从安装到修好第一个 Bug</h1><time>2026-12-13</time> · ClaudePool 编辑组
-<div class="layout"><aside><strong>文章目录</strong><ol><li><a href="#section-1">安装并检查版本</a></li><li><a href="#section-2">复现一个意外的价格</a></li><li><a href="#section-3">登录并请 Claude 读代码</a></li><li><a href="#section-4">限定修改范围并验证结果</a></li><li><a href="#section-5">遇到问题时先检查什么</a></li><li><a href="#section-6">把这个方法用到自己的项目</a></li></ol></aside>
-<article><p>用一个购物车函数练习 Claude Code。你会看到为什么 0 元商品的结算价变成了 99 元，再让 Claude 找出原因、修改一行代码，最后亲手验证三种输入。</p>
-<h2 id="section-1">安装并检查版本</h2>
-<p>准备一个终端和一个可使用 Claude Code 的账号。练习用到 JavaScript，运行示例需要 <a href="https://nodejs.org/">Node.js</a>，Claude Code 的原生安装命令本身无需 Node.js。</p>
-<p>下面是 <a href="https://code.claude.com/docs/en/quickstart">Claude Code 官方快速入门</a> 提供的安装方式。命令会下载并执行安装脚本，请核对域名并只运行适合你系统的那一条。</p>
-<p><strong>macOS、Linux 或 WSL</strong></p>
-<pre><code class="language-bash">curl -fsSL https://claude.ai/install.sh | bash
-</code></pre>
-<p><strong>Windows PowerShell</strong></p>
+<h1>Claude Code 安装与使用教程：跳过网页登录，接入自己的 API</h1><time>2026-12-13</time> · ClaudePool 编辑组
+<div class="layout"><aside><strong>文章目录</strong><ol><li><a href="#section-1">先确认你的 API 用哪种认证</a></li><li><a href="#section-2">安装 Claude Code</a></li><li><a href="#section-3">Windows PowerShell 接入自己的 API</a></li><li><a href="#section-4">macOS、Linux、WSL 接入自己的 API</a></li><li><a href="#section-5">官方 Key 直连 Anthropic</a></li><li><a href="#section-6">测试连接，跳过账号网页登录</a></li><li><a href="#section-7">开始使用 Claude Code</a></li><li><a href="#section-8">下次打开终端还要重新配置吗？</a></li><li><a href="#section-9">仍然要求登录，或者请求失败怎么办？</a></li></ol></aside>
+<article><p>已经有 API Key？先安装 Claude Code，再设置接口地址和密钥，最后用一条命令测试。本文以 ClaudePool 为例，也适用于自建的 Anthropic 兼容网关和 Anthropic 官方 API Key。</p>
+<h2 id="section-1">先确认你的 API 用哪种认证</h2>
+<p>这里的“跳过登录”指用有效的 API Key 代替 Claude 账号网页登录。你需要的是终端里的 Claude Code CLI。已经装好的读者可以直接跳到对应系统的配置步骤。</p>
+<ul>
+<li><strong>ClaudePool 用户</strong>用开通后取得的 Key，地址填 <code>https://api.myfinancing.asia</code>，按下方默认示例操作。不要在地址后加 <code>/v1</code> 或 <code>/v1/messages</code>。</li>
+<li><strong>自建或其他中转 API</strong> 先确认服务支持 Anthropic Messages 接口和流式响应。把示例地址换成服务商提供的基础地址。如果只支持 OpenAI 的 <code>/v1/chat/completions</code>，仅换地址无法按本文接入。</li>
+<li><strong>Anthropic 官方 Key</strong> 直接看下方“官方 Key”一节。请勿把官方密钥发给第三方网关。</li>
+</ul>
+<p>服务商要求 <code>Authorization: Bearer</code> 时用 <code>ANTHROPIC_AUTH_TOKEN</code>，要求 <code>x-api-key</code> 时用 <code>ANTHROPIC_API_KEY</code>。两者选一个，输入原始密钥即可，不要自己加 Bearer 前缀。</p>
+<h2 id="section-2">安装 Claude Code</h2>
+<p><strong>Windows</strong> 打开 PowerShell，运行下面这一条。建议同时安装 <a href="https://git-scm.com/downloads/win">Git for Windows</a>，以便 Claude Code 调用 Bash。</p>
 <pre><code class="language-powershell">irm https://claude.ai/install.ps1 | iex
 </code></pre>
-<p>安装后重新打开终端，分别检查两个工具。两行都输出版本号就可以继续。</p>
+<p><strong>macOS、Linux 或 WSL</strong> 打开终端，运行下面这一条。</p>
+<pre><code class="language-bash">curl -fsSL https://claude.ai/install.sh | bash
+</code></pre>
+<p>以上命令会下载并运行<a href="https://code.claude.com/docs/en/quickstart">官方安装脚本</a>。安装完成后重新打开终端，检查版本。</p>
 <pre><code class="language-bash">claude --version
-node --version
 </code></pre>
-<h2 id="section-2">复现一个意外的价格</h2>
-<p>在你有写入权限的位置新建练习目录。以下命令在 PowerShell 和 Bash 中都可以逐行执行。</p>
-<pre><code class="language-bash">mkdir cart-demo
-cd cart-demo
+<p>看到版本号即可。<strong>先别运行裸命令 <code>claude</code></strong>。如果已经停在登录界面，按 Ctrl+C 退出，先在终端里配置 API。以下两节按系统选一节即可。</p>
+<h2 id="section-3">Windows PowerShell 接入自己的 API</h2>
+<p>打开一个新的 PowerShell 窗口，复制下方整段。使用其他网关时先修改第二行。出现密钥提示后再粘贴 Key，按回车确认。</p>
+<pre><code class="language-powershell">Remove-Item Env:ANTHROPIC_API_KEY -ErrorAction SilentlyContinue
+$env:ANTHROPIC_BASE_URL = &quot;https://api.myfinancing.asia&quot;
+$secret = Read-Host &quot;输入网关 API Key&quot; -AsSecureString
+$env:ANTHROPIC_AUTH_TOKEN = [System.Net.NetworkCredential]::new(&quot;&quot;, $secret).Password
+Remove-Variable secret
 </code></pre>
-<p>用编辑器在这个目录新建 <strong>cart.js</strong>，粘贴下面的内容并保存。文件名要以 <code>.js</code> 结尾。</p>
-<pre><code class="language-javascript">function checkout(price) {
-  return price || 99;
-}
-
-console.log(checkout(0));
-console.log(checkout(25));
-console.log(checkout());
+<p>如果网关要求 <strong>x-api-key</strong>，在上面这段执行完后再运行以下两行，切换认证方式。</p>
+<pre><code class="language-powershell">$env:ANTHROPIC_API_KEY = $env:ANTHROPIC_AUTH_TOKEN
+Remove-Item Env:ANTHROPIC_AUTH_TOKEN
 </code></pre>
-<p>回到刚才的终端，运行程序。</p>
-<pre><code class="language-bash">node cart.js
+<p>接下来留在这个窗口，跳到“测试连接”。</p>
+<h2 id="section-4">macOS、Linux、WSL 接入自己的 API</h2>
+<p>以下命令适用于 Bash 和 Zsh。使用其他网关时先修改第二行。看到提示后粘贴 Key 并按回车，输入时屏幕不会显示字符。</p>
+<pre><code class="language-bash">unset ANTHROPIC_API_KEY
+export ANTHROPIC_BASE_URL=&quot;https://api.myfinancing.asia&quot;
+printf &quot;输入网关 API Key: &quot;; IFS= read -rs ANTHROPIC_AUTH_TOKEN; printf '\n'; export ANTHROPIC_AUTH_TOKEN
 </code></pre>
-<p>你应该依次看到 <strong>99、25、99</strong>。第一件商品本来免费，结算时却被收了 99 元。我们的规则是只有价格缺失时才用默认价，明确传入的 0 要保留。</p>
-<h2 id="section-3">登录并请 Claude 读代码</h2>
-<p>在同一个目录启动 Claude Code。</p>
+<p>如果网关要求 <strong>x-api-key</strong>，再运行以下两行。ClaudePool 的默认示例可直接跳到“测试连接”。</p>
+<pre><code class="language-bash">export ANTHROPIC_API_KEY=&quot;$ANTHROPIC_AUTH_TOKEN&quot;
+unset ANTHROPIC_AUTH_TOKEN
+</code></pre>
+<h2 id="section-5">官方 Key 直连 Anthropic</h2>
+<p>只在使用 Anthropic 官方 Key 时执行本节。先确认用户及项目设置中没有其他网关地址。以下命令会清除当前终端里的自定义地址和 Bearer 令牌。</p>
+<p><strong>Windows PowerShell</strong></p>
+<pre><code class="language-powershell">Remove-Item Env:ANTHROPIC_BASE_URL, Env:ANTHROPIC_AUTH_TOKEN -ErrorAction SilentlyContinue
+$secret = Read-Host &quot;输入 Anthropic API Key&quot; -AsSecureString
+$env:ANTHROPIC_API_KEY = [System.Net.NetworkCredential]::new(&quot;&quot;, $secret).Password
+Remove-Variable secret
+</code></pre>
+<p><strong>macOS、Linux 或 WSL</strong></p>
+<pre><code class="language-bash">unset ANTHROPIC_BASE_URL ANTHROPIC_AUTH_TOKEN
+printf &quot;输入 Anthropic API Key: &quot;; IFS= read -rs ANTHROPIC_API_KEY; printf '\n'; export ANTHROPIC_API_KEY
+</code></pre>
+<h2 id="section-6">测试连接，跳过账号网页登录</h2>
+<p>在<strong>刚才配置密钥的窗口</strong>中进入一个空白练习目录，运行一次性请求。真实接口会按服务商规则消耗额度。</p>
+<pre><code class="language-bash">mkdir claude-demo
+cd claude-demo
+claude -p &quot;只回复 OK&quot;
+</code></pre>
+<p><code>-p</code> 表示回答后退出。看到 OK 或正常文字回复，说明模型调用成功。再去服务商的用量页面核对这次请求，确认走的是预期渠道。ClaudePool 用户可以打开<a href="https://api.myfinancing.asia/manage/apikey-lookup">用量控制台</a>。</p>
+<p>如果网关只给你开通了指定模型，用实际模型 ID 替换下面引号里的内容。启动交互模式时也可以带上相同的 <code>--model</code> 参数。</p>
+<pre><code class="language-bash">claude --model &quot;服务商提供的模型ID&quot; -p &quot;只回复 OK&quot;
+</code></pre>
+<h2 id="section-7">开始使用 Claude Code</h2>
+<p>继续在同一个终端运行以下命令，进入对话模式。</p>
 <pre><code class="language-bash">claude
 </code></pre>
-<p>首次启动时按提示选择可用的登录方式，例如用支持 Claude Code 的 Claude 订阅账号或 Claude Console 账号完成授权。如果出现目录信任提示，确认路径指向自己刚建的 cart-demo。不要把登录凭据粘贴到对话里。</p>
-<p>看到交互输入框后，直接输入下面这段中文。接下来的两段话都发给 Claude，无需在系统终端执行。</p>
-<pre><code class="language-text">请只阅读 cart.js，先不要修改文件。
-解释为什么 checkout(0) 返回了 99，并指出哪一行导致了这个结果。
-如果要求只有 null 和 undefined 使用默认价，你会怎么改？
+<p>首次启动可能让你选择主题、确认使用检测到的 API Key 或信任当前目录。核对密钥来源和目录后再确认。这些提示与浏览器账号登录是不同的步骤。在 Claude Code 输入框中输入 <code>/status</code>，检查当前使用的认证方式和模型。</p>
+<p>现在可以直接用中文发任务。例如在刚才的空目录里依次发送下面两条消息。</p>
+<pre><code class="language-text">请新建一个 index.html，做一个能点击加一和清零的计数器。使用原生 HTML、CSS 和 JavaScript，不安装任何依赖。
 </code></pre>
-<p>检查它的解释是否提到了 <code>||</code>。在 JavaScript 中，0 在逻辑判断时会被当作假值，所以表达式会取右边的 99。换成空值合并运算符 <code>??</code> 就能保留 0。</p>
-<h2 id="section-4">限定修改范围并验证结果</h2>
-<p>继续在同一段对话里提出修改要求。写清要改的文件、不能动的部分和预期输出，便于你检查结果。</p>
-<pre><code class="language-text">只修改 cart.js 中 checkout 的返回语句，保留原来的三个打印语句。
-用 node cart.js 验证输出依次是 0、25、99。
-请展示修改前后的那一行和实际运行结果，不要安装依赖。
+<p>确认写入后，用浏览器打开 index.html。点击三次加一，再点清零，观察数字是否从 3 回到 0。然后继续输入：</p>
+<pre><code class="language-text">加一个减一按钮，最小值是 0。只修改 index.html，完成后告诉我怎么验证边界情况。
 </code></pre>
-<p>如果出现权限提示，检查文件路径和命令，再决定是否允许。打开 cart.js，确认函数里的返回语句变成了下面这样。</p>
-<pre><code class="language-javascript">return price ?? 99;
+<p>用 <code>/exit</code> 结束会话。要处理已有项目，先在终端用 <code>cd</code> 进入项目目录，再执行 <code>claude</code>。第一次可以要求它“先阅读项目，告诉我如何启动，不要修改文件”。</p>
+<h2 id="section-8">下次打开终端还要重新配置吗？</h2>
+<p>上面的设置只对当前终端及其子进程生效。想保留网关地址，可以把下面的配置合并到用户设置文件。Windows 路径为 <code>%USERPROFILE%\.claude\settings.json</code>，macOS 和 Linux 为 <code>~/.claude/settings.json</code>。已有文件时保留原有字段，把地址加入现有的 env 对象。</p>
+<pre><code class="language-json">{
+  &quot;env&quot;: {
+    &quot;ANTHROPIC_BASE_URL&quot;: &quot;https://api.myfinancing.asia&quot;
+  }
+}
 </code></pre>
-<p>再打开一个终端，进入同一个 cart-demo 目录，自己运行一次 <code>node cart.js</code>。对照这三行输出检查结果。</p>
-<pre><code class="language-text">0
-25
-99
-</code></pre>
-<p>第一行说明免费商品保留了零价，第二行说明普通价格没变，第三行说明缺省价格仍然生效。还可以把 <code>console.log(checkout(null));</code> 加到末尾再运行一次，第四行应该是 99。</p>
-<h2 id="section-5">遇到问题时先检查什么</h2>
-<p><strong>找不到 claude 命令。</strong> 关闭旧终端再打开，重新执行 <code>claude --version</code>。仍然失败时，按<a href="https://code.claude.com/docs/en/troubleshooting">官方安装排查指南</a>检查 PATH。Windows 用户如果看到找不到 irm，请确认打开的是 PowerShell。</p>
-<p><strong>找不到 cart.js。</strong> 在终端运行 <code>pwd</code> 和 <code>ls</code>，检查当前目录和文件名。如果看到 cart.js.txt，先去掉末尾的 .txt。</p>
-<p><strong>修改后第一行还是 99。</strong> 先保存文件，确认你运行的是刚修改的那一份。再检查是否有人改了打印语句里的参数，或把默认价直接改成了 0。后一种改法会让第三个用例失败。</p>
-<h2 id="section-6">把这个方法用到自己的项目</h2>
-<p>下次可以从一条失败的测试开始。把复现命令、实际结果和期望结果发给 Claude，让它先定位问题。看过方案后再指定允许修改的文件，最后自己重跑测试并检查差异。</p>
-<p>使用 Git 的项目可以用下面两条命令查看工作区状态和未暂存的改动。新建且未跟踪的文件要单独打开检查。</p>
-<pre><code class="language-bash">git status --short
-git diff
-</code></pre>
-<p>想继续练习，可以阅读<a href="https://code.claude.com/docs/en/common-workflows">官方常用工作流程</a>。已经使用 ClaudePool 的读者可另看<a href="/guides/claude-hosting-guide.html">托管与客户端接入指南</a>。</p>
+<p>该地址会作用于这个用户的所有项目。经常在官方接口和网关之间切换时，建议沿用临时配置。上面的 JSON 只保存地址，每次新开终端仍需提供密钥。要自动读取密钥，可按<a href="https://code.claude.com/docs/en/authentication">官方认证文档</a>配置 <code>apiKeyHelper</code> 对接本机密钥管理器。不要把真实 Key 提交到项目仓库或发到聊天窗口。</p>
+<h2 id="section-9">仍然要求登录，或者请求失败怎么办？</h2>
+<ul>
+<li><strong>启动后仍要求网页登录</strong>。退出后确认在设置变量的同一窗口运行了 <code>claude -p</code>。如果此前用 <code>/login</code> 保存过其他凭据，先看 <code>/status</code>。确定要移除旧登录时才执行 <code>/logout</code>，然后重新配置并启动。受组织强制登录策略管理的设备需要联系管理员。</li>
+<li><strong>一次性请求成功，交互模式却没用自己的 Key</strong>。如果用的是 <code>ANTHROPIC_API_KEY</code>，在 <code>/config</code> 检查 “Use custom API key” 是否启用。检查是否还设置了优先级更高的 <code>ANTHROPIC_AUTH_TOKEN</code>。</li>
+<li><strong>401 或 403</strong>。核对密钥是否属于该服务、是否过期、认证头是否匹配，以及账号是否有模型权限。不要把完整密钥截图发给别人。</li>
+<li><strong>404 或找不到模型</strong>。检查基础地址是否重复包含 <code>/v1</code>，再核对网关支持的模型 ID。若提示找不到 claude 命令，请参考<a href="https://code.claude.com/docs/en/troubleshooting">安装排查指南</a>检查 PATH。</li>
+</ul>
 <a href="/blog/">← 返回技术博客</a></article></div></main>
 <footer>© ClaudePool<a href="/">返回首页</a><a href="/privacy.html">隐私政策</a></footer>
 </body></html>
