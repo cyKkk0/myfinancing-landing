@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude Desktop 如何接入自己的 API 并切换模型 · ClaudePool</title>
+<meta name="description" content="一份可导入的 JSON 模板，包含 Opus 5.5、Opus 5、Sonnet 5.5、Sonnet 5、Sonnet 4.6 和 Haiku 5.5，还可以设置默认模型与 1M 上下文。">
+<link rel="canonical" href="https://claude.myfinancing.asia/blog/claude-desktop-models/">
+<link rel="icon" href="/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://claude.myfinancing.asia/blog/claude-desktop-models/">
+<meta property="og:title" content="Claude Desktop 如何接入自己的 API 并切换模型 · ClaudePool">
+<meta property="og:description" content="一份可导入的 JSON 模板，包含 Opus 5.5、Opus 5、Sonnet 5.5、Sonnet 5、Sonnet 4.6 和 Haiku 5.5，还可以设置默认模型与 1M 上下文。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "url": "https://claude.myfinancing.asia/blog/claude-desktop-models/", "headline": "Claude Desktop 如何接入自己的 API 并切换模型", "description": "一份可导入的 JSON 模板，包含 Opus 5.5、Opus 5、Sonnet 5.5、Sonnet 5、Sonnet 4.6 和 Haiku 5.5，还可以设置默认模型与 1M 上下文。", "author": {"@type": "Organization", "name": "ClaudePool"}, "datePublished": "2026-12-13"}</script>
+<link rel="stylesheet" href="/blog/blog.css">
+<script defer src="/blog/blog.js"></script>
+</head><body>
+<header><nav><a class="brand" href="/"><img src="/favicon.svg" width="28" height="28" alt="">ClaudePool</a>
+<a href="/blog/">技术博客</a><a href="/guides/claude-hosting-guide.html">接入指南</a></nav></header>
+<main>
+<a href="/blog/">← 全部文章</a>
+<h1>Claude Desktop 如何接入自己的 API 并切换模型</h1><time>2026-12-13</time> · ClaudePool 编辑组
+<div class="layout"><aside><strong>文章目录</strong><ol><li><a href="#section-1">1. 保存配置文件</a></li><li><a href="#section-2">2. 导入 Claude Desktop</a></li><li><a href="#section-3">3. 修改默认模型和上下文</a></li></ol></aside>
+<article><p>一份可导入的 JSON 模板，包含 Opus 5.5、Opus 5、Sonnet 5.5、Sonnet 5、Sonnet 4.6 和 Haiku 5.5，还可以设置默认模型与 1M 上下文。</p>
+<p>这份配置用于 Claude Desktop 的第三方推理模式。终端用户请看 <a href="/blog/claude-code-quickstart/">Claude Code 的 settings.json 配置</a>。</p>
+<h2 id="section-1">1. 保存配置文件</h2>
+<p><a href="/blog/claude-desktop-template.json">打开 JSON 模板</a>，另存为 <code>claude-desktop.json</code>，或复制下方内容新建文件。把 <code>inferenceGatewayApiKey</code> 换成自己的密钥。其他网关用户还需修改 <code>inferenceGatewayBaseUrl</code>，按服务商要求选择 <code>bearer</code> 或 <code>x-api-key</code>。</p>
+<p><strong>导入前</strong>，对照网关的模型列表，只保留密钥能调用的条目。示例假设 Opus 5.5 已开通 1M 上下文，未确认时请将 <code>supports1m</code> 改为 <code>false</code>。填好密钥的文件含明文凭据，请勿分享。</p>
+<pre><code class="language-json">{
+  &quot;inferenceProvider&quot;: &quot;gateway&quot;,
+  &quot;inferenceGatewayBaseUrl&quot;: &quot;https://api.myfinancing.asia&quot;,
+  &quot;inferenceGatewayApiKey&quot;: &quot;替换成你的API密钥&quot;,
+  &quot;inferenceGatewayAuthScheme&quot;: &quot;bearer&quot;,
+  &quot;desktopHome&quot;: &quot;standard&quot;,
+  &quot;modelPrefer1mContext&quot;: true,
+  &quot;inferenceModels&quot;: [
+    {
+      &quot;name&quot;: &quot;claude-opus-5-5&quot;,
+      &quot;labelOverride&quot;: &quot;claude-opus-5-5&quot;,
+      &quot;anthropicFamilyTier&quot;: &quot;opus&quot;,
+      &quot;behavesAs&quot;: &quot;claude-opus-5-5&quot;,
+      &quot;isFamilyDefault&quot;: true,
+      &quot;supports1m&quot;: true
+    },
+    {
+      &quot;name&quot;: &quot;claude-opus-5&quot;,
+      &quot;labelOverride&quot;: &quot;claude-opus-5&quot;,
+      &quot;anthropicFamilyTier&quot;: &quot;opus&quot;,
+      &quot;behavesAs&quot;: &quot;claude-opus-5&quot;
+    },
+    {
+      &quot;name&quot;: &quot;claude-sonnet-5-5&quot;,
+      &quot;labelOverride&quot;: &quot;claude-sonnet-5-5&quot;,
+      &quot;anthropicFamilyTier&quot;: &quot;sonnet&quot;,
+      &quot;behavesAs&quot;: &quot;claude-sonnet-5-5&quot;
+    },
+    {
+      &quot;name&quot;: &quot;claude-sonnet-5&quot;,
+      &quot;labelOverride&quot;: &quot;claude-sonnet-5&quot;,
+      &quot;anthropicFamilyTier&quot;: &quot;sonnet&quot;,
+      &quot;behavesAs&quot;: &quot;claude-sonnet-5&quot;
+    },
+    {
+      &quot;name&quot;: &quot;claude-sonnet-4-6&quot;,
+      &quot;labelOverride&quot;: &quot;claude-sonnet-4-6&quot;,
+      &quot;anthropicFamilyTier&quot;: &quot;sonnet&quot;,
+      &quot;behavesAs&quot;: &quot;claude-sonnet-4-6&quot;
+    },
+    {
+      &quot;name&quot;: &quot;claude-haiku-5-5&quot;,
+      &quot;labelOverride&quot;: &quot;claude-haiku-5-5&quot;,
+      &quot;anthropicFamilyTier&quot;: &quot;haiku&quot;,
+      &quot;behavesAs&quot;: &quot;claude-haiku-5-5&quot;
+    }
+  ]
+}
+</code></pre>
+<h2 id="section-2">2. 导入 Claude Desktop</h2>
+<ol>
+<li>在登录界面的应用菜单选择 <strong>Help → Troubleshooting → Enable Developer Mode</strong>。</li>
+<li>打开 <strong>Developer → Configure Third-Party Inference…</strong>，在右上角配置菜单选择 <strong>Import configuration…</strong>，选中刚保存的 JSON 文件。</li>
+<li>检查网关地址，点击 <strong>Test connection</strong> 测试。通过后选择 <strong>Apply Changes → Relaunch now</strong>。如果窗口只读，请联系设备管理员。</li>
+</ol>
+<p>重启后打开模型选择器，选一个模型发送“只回复 OK”，再到网关后台核对实际请求的模型。</p>
+<h2 id="section-3">3. 修改默认模型和上下文</h2>
+<ul>
+<li><strong>默认模型</strong>：把想用的模型放在 <code>inferenceModels</code> 第一位。这份列表会替代自动发现的模型。要让 <code>opus</code> 指向 Opus 5，把 <code>isFamilyDefault: true</code> 从 Opus 5.5 移到 Opus 5。</li>
+<li><strong>模型名称</strong>：<code>name</code> 是网关识别的 ID，<code>labelOverride</code> 是菜单显示名。<code>anthropicFamilyTier</code> 指定模型系列，<code>behavesAs</code> 告诉应用一个自定义别名对应哪款 Claude 模型。</li>
+<li><strong>长上下文</strong>：<code>modelPrefer1mContext</code> 让应用优先使用 1M。手动列出模型时，还需为网关确实支持 1M 的条目设置 <code>supports1m: true</code>。这些设置不会扩大网关本身的限制。</li>
+<li><strong>桌面首页</strong>：<code>desktopHome</code> 设为 <code>standard</code> 时显示 Chat 和 Cowork 的统一首页。设为 <code>off</code> 会关闭这两个入口。</li>
+</ul>
+<p>参考 <a href="https://claude.com/docs/third-party/claude-desktop/in-app-configuration">Claude Desktop 官方导入说明</a> 和 <a href="https://claude.com/docs/third-party/claude-desktop/configuration">配置字段说明</a>。</p>
+<a href="/blog/">← 返回技术博客</a></article></div></main>
+<footer>© ClaudePool<a href="/">返回首页</a><a href="/privacy.html">隐私政策</a></footer>
+</body></html>

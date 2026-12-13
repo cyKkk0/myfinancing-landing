@@ -1,0 +1,48 @@
+{
+  "inferenceProvider": "gateway",
+  "inferenceGatewayBaseUrl": "https://api.myfinancing.asia",
+  "inferenceGatewayApiKey": "替换成你的API密钥",
+  "inferenceGatewayAuthScheme": "bearer",
+  "desktopHome": "standard",
+  "modelPrefer1mContext": true,
+  "inferenceModels": [
+    {
+      "name": "claude-opus-5-5",
+      "labelOverride": "claude-opus-5-5",
+      "anthropicFamilyTier": "opus",
+      "behavesAs": "claude-opus-5-5",
+      "isFamilyDefault": true,
+      "supports1m": true
+    },
+    {
+      "name": "claude-opus-5",
+      "labelOverride": "claude-opus-5",
+      "anthropicFamilyTier": "opus",
+      "behavesAs": "claude-opus-5"
+    },
+    {
+      "name": "claude-sonnet-5-5",
+      "labelOverride": "claude-sonnet-5-5",
+      "anthropicFamilyTier": "sonnet",
+      "behavesAs": "claude-sonnet-5-5"
+    },
+    {
+      "name": "claude-sonnet-5",
+      "labelOverride": "claude-sonnet-5",
+      "anthropicFamilyTier": "sonnet",
+      "behavesAs": "claude-sonnet-5"
+    },
+    {
+      "name": "claude-sonnet-4-6",
+      "labelOverride": "claude-sonnet-4-6",
+      "anthropicFamilyTier": "sonnet",
+      "behavesAs": "claude-sonnet-4-6"
+    },
+    {
+      "name": "claude-haiku-5-5",
+      "labelOverride": "claude-haiku-5-5",
+      "anthropicFamilyTier": "haiku",
+      "behavesAs": "claude-haiku-5-5"
+    }
+  ]
+}

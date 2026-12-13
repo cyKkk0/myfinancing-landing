@@ -19,8 +19,9 @@
 <main>
 <a href="/blog/">← 全部文章</a>
 <h1>Claude Code 如何在 settings.json 里配置自己的 API</h1><time>2026-12-13</time> · ClaudePool 编辑组
-<div class="layout"><aside><strong>文章目录</strong><ol><li><a href="#section-1">1. 打开配置文件</a></li><li><a href="#section-2">2. 填入 API 地址、密钥和模型</a></li><li><a href="#section-3">3. 保存并启动</a></li></ol></aside>
+<div class="layout"><aside><strong>文章目录</strong><ol><li><a href="#section-1">1. 打开配置文件</a></li><li><a href="#section-2">2. 填入 API 地址、密钥和模型</a></li><li><a href="#section-3">3. 保存并启动</a></li><li><a href="#section-4">4. 随时切换模型</a></li></ol></aside>
 <article><p>安装好 Claude Code 后，把 API 地址、密钥和模型填进用户配置文件，保存一次，以后直接运行 claude 即可。</p>
+<p>使用桌面应用的读者请看 <a href="/blog/claude-desktop-models/">Claude Desktop 多模型配置</a>。以下配置用于终端版 Claude Code。</p>
 <h2 id="section-1">1. 打开配置文件</h2>
 <ul>
 <li><strong>Windows</strong>：按 Win + R，输入 <code>%USERPROFILE%\.claude</code>，回车。</li>
@@ -29,19 +30,22 @@
 </ul>
 <p>用文本编辑器打开里面的 <code>settings.json</code>。没有就新建，注意文件名别变成 <code>settings.json.txt</code>。</p>
 <h2 id="section-2">2. 填入 API 地址、密钥和模型</h2>
-<p>如果文件是空的，直接复制下面这段。已有其他配置时，只把这三项加到 <code>env</code> 里，保留原来的设置。</p>
+<p>如果文件是空的，直接复制下面这段。已有其他配置时，只把下方各项加到 <code>env</code> 里，保留原来的设置。</p>
 <pre><code class="language-json">{
   &quot;env&quot;: {
     &quot;ANTHROPIC_BASE_URL&quot;: &quot;https://api.myfinancing.asia&quot;,
     &quot;ANTHROPIC_AUTH_TOKEN&quot;: &quot;替换成你的API密钥&quot;,
-    &quot;ANTHROPIC_MODEL&quot;: &quot;claude-sonnet-4-6&quot;
+    &quot;ANTHROPIC_MODEL&quot;: &quot;claude-opus-5-5&quot;,
+    &quot;ANTHROPIC_DEFAULT_OPUS_MODEL&quot;: &quot;claude-opus-5-5&quot;,
+    &quot;ANTHROPIC_DEFAULT_SONNET_MODEL&quot;: &quot;claude-sonnet-5-5&quot;,
+    &quot;ANTHROPIC_DEFAULT_HAIKU_MODEL&quot;: &quot;claude-haiku-5-5&quot;
   }
 }
 </code></pre>
 <ul>
 <li><strong>地址</strong>：ClaudePool 用户保留示例地址，其他用户填自己的网关基础地址。</li>
 <li><strong>密钥</strong>：粘贴自己的 Key，保留双引号。网关要求 <code>x-api-key</code> 时，把 <code>ANTHROPIC_AUTH_TOKEN</code> 改名为 <code>ANTHROPIC_API_KEY</code>。</li>
-<li><strong>模型</strong>：把 <code>ANTHROPIC_MODEL</code> 设为你的 Key 有权调用的完整模型 ID。示例使用 <code>claude-sonnet-4-6</code>，换模型时只需改这一行。</li>
+<li><strong>模型</strong>：把 <code>ANTHROPIC_MODEL</code> 设为你的 Key 有权调用的完整模型 ID。示例默认使用 Opus 5.5。后三行分别指定 opus、sonnet 和 haiku 的版本，按需保留。</li>
 </ul>
 <p>密钥会以明文保存在本机。请使用上面的个人配置文件，不要把它放进项目仓库或分享截图。</p>
 <h2 id="section-3">3. 保存并启动</h2>
@@ -49,6 +53,9 @@
 <pre><code class="language-bash">claude
 </code></pre>
 <p>输入 <code>/status</code> 查看当前模型，再发送“只回复 OK”。如果提示模型不存在或无权访问，请核对服务商提供的模型 ID 和密钥权限。</p>
+<h2 id="section-4">4. 随时切换模型</h2>
+<p>在 Claude Code 对话框里输入 <code>/model sonnet</code> 切换到 Sonnet 5.5，输入 <code>/model haiku</code> 切换到 Haiku 5.5，输入 <code>/model opus</code> 切回 Opus 5.5。也可以直接输入 <code>/model claude-opus-5</code> 或 <code>/model claude-sonnet-4-6</code> 选择特定版本。</p>
+<p>只需更改启动模型时，修改 <code>ANTHROPIC_MODEL</code> 即可。更多选项见 <a href="https://code.claude.com/docs/en/model-config">Claude Code 官方模型配置</a>。</p>
 <a href="/blog/">← 返回技术博客</a></article></div></main>
 <footer>© ClaudePool<a href="/">返回首页</a><a href="/privacy.html">隐私政策</a></footer>
 </body></html>
