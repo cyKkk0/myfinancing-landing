@@ -3,14 +3,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Claude Code 如何在 settings.json 里配置自己的 API · ClaudePool</title>
-<meta name="description" content="安装好 Claude Code 后，把 API 地址和密钥填进用户配置文件，保存一次，以后直接运行 claude 即可。">
+<meta name="description" content="安装好 Claude Code 后，把 API 地址、密钥和模型填进用户配置文件，保存一次，以后直接运行 claude 即可。">
 <link rel="canonical" href="https://claude.myfinancing.asia/blog/claude-code-quickstart/">
 <link rel="icon" href="/favicon.svg">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://claude.myfinancing.asia/blog/claude-code-quickstart/">
 <meta property="og:title" content="Claude Code 如何在 settings.json 里配置自己的 API · ClaudePool">
-<meta property="og:description" content="安装好 Claude Code 后，把 API 地址和密钥填进用户配置文件，保存一次，以后直接运行 claude 即可。">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "url": "https://claude.myfinancing.asia/blog/claude-code-quickstart/", "headline": "Claude Code 如何在 settings.json 里配置自己的 API", "description": "安装好 Claude Code 后，把 API 地址和密钥填进用户配置文件，保存一次，以后直接运行 claude 即可。", "author": {"@type": "Organization", "name": "ClaudePool"}, "datePublished": "2026-12-13"}</script>
+<meta property="og:description" content="安装好 Claude Code 后，把 API 地址、密钥和模型填进用户配置文件，保存一次，以后直接运行 claude 即可。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "url": "https://claude.myfinancing.asia/blog/claude-code-quickstart/", "headline": "Claude Code 如何在 settings.json 里配置自己的 API", "description": "安装好 Claude Code 后，把 API 地址、密钥和模型填进用户配置文件，保存一次，以后直接运行 claude 即可。", "author": {"@type": "Organization", "name": "ClaudePool"}, "datePublished": "2026-12-13"}</script>
 <link rel="stylesheet" href="/blog/blog.css">
 <script defer src="/blog/blog.js"></script>
 </head><body>
@@ -19,8 +19,8 @@
 <main>
 <a href="/blog/">← 全部文章</a>
 <h1>Claude Code 如何在 settings.json 里配置自己的 API</h1><time>2026-12-13</time> · ClaudePool 编辑组
-<div class="layout"><aside><strong>文章目录</strong><ol><li><a href="#section-1">1. 打开配置文件</a></li><li><a href="#section-2">2. 填入 API 地址和密钥</a></li><li><a href="#section-3">3. 保存并启动</a></li></ol></aside>
-<article><p>安装好 Claude Code 后，把 API 地址和密钥填进用户配置文件，保存一次，以后直接运行 claude 即可。</p>
+<div class="layout"><aside><strong>文章目录</strong><ol><li><a href="#section-1">1. 打开配置文件</a></li><li><a href="#section-2">2. 填入 API 地址、密钥和模型</a></li><li><a href="#section-3">3. 保存并启动</a></li></ol></aside>
+<article><p>安装好 Claude Code 后，把 API 地址、密钥和模型填进用户配置文件，保存一次，以后直接运行 claude 即可。</p>
 <h2 id="section-1">1. 打开配置文件</h2>
 <ul>
 <li><strong>Windows</strong>：按 Win + R，输入 <code>%USERPROFILE%\.claude</code>，回车。</li>
@@ -28,22 +28,27 @@
 <li><strong>Linux</strong>：在主目录按 Ctrl + H 显示隐藏文件，打开 <code>.claude</code> 文件夹。</li>
 </ul>
 <p>用文本编辑器打开里面的 <code>settings.json</code>。没有就新建，注意文件名别变成 <code>settings.json.txt</code>。</p>
-<h2 id="section-2">2. 填入 API 地址和密钥</h2>
-<p>如果文件是空的，直接复制下面这段。已有其他配置时，只把这两项加到 <code>env</code> 里，保留原来的设置。</p>
+<h2 id="section-2">2. 填入 API 地址、密钥和模型</h2>
+<p>如果文件是空的，直接复制下面这段。已有其他配置时，只把这三项加到 <code>env</code> 里，保留原来的设置。</p>
 <pre><code class="language-json">{
   &quot;env&quot;: {
     &quot;ANTHROPIC_BASE_URL&quot;: &quot;https://api.myfinancing.asia&quot;,
-    &quot;ANTHROPIC_AUTH_TOKEN&quot;: &quot;替换成你的API密钥&quot;
+    &quot;ANTHROPIC_AUTH_TOKEN&quot;: &quot;替换成你的API密钥&quot;,
+    &quot;ANTHROPIC_MODEL&quot;: &quot;claude-sonnet-4-6&quot;
   }
 }
 </code></pre>
-<p><strong>使用 ClaudePool</strong>，只改第二个值，粘贴自己的 Key，保留双引号。<strong>使用其他兼容网关</strong>，还要把第一个值换成网关提供的基础地址。如果网关要求 <code>x-api-key</code>，把 <code>ANTHROPIC_AUTH_TOKEN</code> 改名为 <code>ANTHROPIC_API_KEY</code>。</p>
+<ul>
+<li><strong>地址</strong>：ClaudePool 用户保留示例地址，其他用户填自己的网关基础地址。</li>
+<li><strong>密钥</strong>：粘贴自己的 Key，保留双引号。网关要求 <code>x-api-key</code> 时，把 <code>ANTHROPIC_AUTH_TOKEN</code> 改名为 <code>ANTHROPIC_API_KEY</code>。</li>
+<li><strong>模型</strong>：把 <code>ANTHROPIC_MODEL</code> 设为你的 Key 有权调用的完整模型 ID。示例使用 <code>claude-sonnet-4-6</code>，换模型时只需改这一行。</li>
+</ul>
 <p>密钥会以明文保存在本机。请使用上面的个人配置文件，不要把它放进项目仓库或分享截图。</p>
 <h2 id="section-3">3. 保存并启动</h2>
 <p>退出已打开的 Claude Code，在项目目录打开终端，运行：</p>
 <pre><code class="language-bash">claude
 </code></pre>
-<p>输入“只回复 OK”。收到回复后，在自己的 API 服务商后台核对这次用量，就能确认请求走的是你配置的接口。</p>
+<p>输入 <code>/status</code> 查看当前模型，再发送“只回复 OK”。如果提示模型不存在或无权访问，请核对服务商提供的模型 ID 和密钥权限。</p>
 <a href="/blog/">← 返回技术博客</a></article></div></main>
 <footer>© ClaudePool<a href="/">返回首页</a><a href="/privacy.html">隐私政策</a></footer>
 </body></html>
