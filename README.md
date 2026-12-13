@@ -23,3 +23,10 @@ ClaudePool 提供 Claude 账号租借咨询和自有账号托管服务。租借�
 - `guides/claude-hosting-guide.html`：Claude 账号托管与接入完全指南
 - `terms.html` / `privacy.html`：服务条款与隐私政策
 - `robots.txt` / `sitemap.xml`：搜索引擎收录配置
+
+## 发布博客
+
+使用 Python 3.10+，在虚拟环境中安装 `python -m pip install markdown-it-py==4.2.0`。
+在 posts 下新增英文小写字母、数字和连字符命名的 .md 文件。第一行填写 YYYY-MM-DD，第二行写 # 标题，空一行后写纯文本摘要。正文使用二级标题生成目录，支持围栏代码块。
+运行 `python build_blog.py`，再用 `python -m http.server 8781 --bind 127.0.0.1` 预览 /blog/。
+将 posts、blog 和 sitemap.xml 一起提交发布。删除或改名时一并删除旧文章的输出目录。

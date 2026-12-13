@@ -1,0 +1,33 @@
+*{box-sizing:border-box}
+body{margin:0;background:#faf8f5;color:#241e1a;font:16px/1.85 system-ui,sans-serif}
+header{background:white;border-bottom:1px solid #e6dfd5}
+nav,main,footer{width:min(100% - 36px,1000px);margin:auto}
+nav,footer,.brand{display:flex;align-items:center;gap:clamp(10px,3vw,28px);font-size:14px}
+nav{height:68px}
+.brand{margin-right:auto;font:bold clamp(16px,3vw,22px) Georgia;gap:7px;color:#241e1a}
+a{color:#9e4225;text-decoration:none}
+a:hover,article a{text-decoration:underline;text-underline-offset:4px}
+main{padding:clamp(32px,6vw,72px) 0;min-height:75vh}
+h1,h2{font-family:Georgia,"Noto Serif SC",serif;line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(30px,4vw,46px);margin:16px 0}
+h2{font-size:clamp(22px,3vw,27px);margin:46px 0 16px;scroll-margin-top:25px}
+p{color:#48403b}
+time,footer{color:#71665f;font-size:14px}
+.card,input{display:block;background:white;border:1px solid #e6dfd5;border-radius:16px;padding:clamp(20px,4vw,40px);margin-top:22px}
+input{padding:12px 18px;font:inherit;width:min(100%,440px);border-radius:10px}
+.card:hover{border-color:#c96442;text-decoration:none}
+.card h2{margin-top:8px;color:#241e1a}
+.card p{max-width:760px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 235px;gap:50px;margin-top:30px;border-top:1px solid #e6dfd5;padding-top:26px}
+aside{grid-column:2;grid-row:1;position:sticky;top:24px;align-self:start;font-size:14px}
+ol{padding-left:22px}
+li{margin:8px 0}
+article{min-width:0;overflow-wrap:anywhere;font-size:17px}
+article>p:first-child{margin-top:0;font-size:19px}
+code{font: .92em/1.7 monospace}
+p code{background:#f0e8df;padding:2px 5px;border-radius:4px}
+pre{background:#211e1b;color:#fff7ed;padding:18px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+button{display:block;margin:0 0 10px auto;border:1px solid #786f68;border-radius:6px;background:transparent;color:#fff;padding:6px 12px;cursor:pointer}
+footer{border-top:1px solid #e6dfd5;padding:24px 0}
+@media(max-width:800px){.layout{display:block}aside{position:static;margin-bottom:30px}nav{font-size:13px}}
+[hidden]{display:none}
